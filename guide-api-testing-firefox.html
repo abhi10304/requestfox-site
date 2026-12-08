@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>API Testing in Firefox: Built-in Tools and 3 Extensions</title>
+<meta name="description" content="Test an API in Firefox: the Network Monitor's Edit and Resend, REST client add-ons such as RESTer and RESTED, and RequestFox. Dated, with limits. Pick one." />
+<link rel="canonical" href="https://requestfox.accessisight.com/guide-api-testing-firefox.html" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="icon128.png" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="site.css" />
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RequestFox" />
+<meta property="og:title" content="API Testing in Firefox: Built-in Tools and 3 Extensions" />
+<meta property="og:description" content="Test an API in Firefox: the Network Monitor's Edit and Resend, REST client add-ons such as RESTer and RESTED, and RequestFox. Dated, with limits. Pick one." />
+<meta property="og:url" content="https://requestfox.accessisight.com/guide-api-testing-firefox.html" />
+<meta property="og:image" content="https://requestfox.accessisight.com/img/og-guide-api-testing-firefox.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="API Testing in Firefox: Built-in Tools and 3 Extensions" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="API Testing in Firefox: Built-in Tools and 3 Extensions" />
+<meta name="twitter:description" content="Test an API in Firefox: the Network Monitor's Edit and Resend, REST client add-ons such as RESTer and RESTED, and RequestFox. Dated, with limits. Pick one." />
+<meta name="twitter:image" content="https://requestfox.accessisight.com/img/og-guide-api-testing-firefox.jpg" />
+<meta property="og:locale" content="en_US" />
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://requestfox.accessisight.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://requestfox.accessisight.com/guides.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "API testing in Firefox",
+      "item": "https://requestfox.accessisight.com/guide-api-testing-firefox.html"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "API Testing in Firefox: Built-in Tools and 3 Extensions",
+  "description": "Test an API in Firefox: the Network Monitor's Edit and Resend, REST client add-ons such as RESTer and RESTED, and RequestFox. Dated, with limits. Pick one.",
+  "image": "https://requestfox.accessisight.com/img/og-guide-api-testing-firefox.jpg",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://requestfox.accessisight.com/guide-api-testing-firefox.html",
+  "author": {
+    "@type": "Person",
+    "name": "Abhishek Johri",
+    "url": "https://requestfox.accessisight.com/about.html#who-title"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://requestfox.accessisight.com/#publisher",
+    "name": "AccessiSight",
+    "url": "https://requestfox.accessisight.com/"
+  },
+  "datePublished": "2026-11-04",
+  "dateModified": "2026-12-06"
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="RequestFox home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2.6 2.6 L9.1 7.5 Q12 6.5 14.9 7.5 L21.4 2.6 L20.5 10.4 L22.8 13.8 L14.7 18.7 L12 21.6 L9.3 18.7 L1.2 13.8 L3.5 10.4 Z M4.7 5.6 L7.9 8.1 L5.3 9.9 Z M19.3 5.6 L16.1 8.1 L18.7 9.9 Z M7.1 12.3 L10.5 13.1 L9.7 14.3 Z M16.9 12.3 L13.5 13.1 L14.3 14.3 Z"/></svg><span translate="no">Request<span class="fox">Fox</span></span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="features.html">Features</a>
+      <a href="guides.html" data-nav="guide" aria-current="true">Guides</a>
+      <a href="compare.html" data-nav="compare">Compare</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a class="header-alt" href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer" aria-label="Add RequestFox to Firefox">Firefox</a>
+    <a class="header-alt" href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer" aria-label="Add RequestFox to Edge">Edge</a>
+    <a class="btn btn-primary header-cta" href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Add to Chrome</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero" aria-labelledby="title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">API testing in Firefox</span></li></ol></nav>
+      <h1 id="title">API testing in Firefox: what is built in and which extensions help</h1>
+      <p class="answer">Firefox can test an API call with no add-on: in the Network Monitor, choose Edit and Resend on a request and send it again. For more, RESTer and RESTED let you write requests by hand, and <strong>RequestFox</strong>, a browser extension, records the calls your web app makes and flags the ones that went wrong.</p>
+      <p class="answer-more">Edit and Resend lets you change the request's method, address, headers or body before you send it again. RESTer and RESTED are REST clients: you write each request by hand.</p>
+      <p class="byline">By <a href="about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a>. For RequestFox 2.6.0, checked <time datetime="2026-12-07">7 December 2026</time>. Facts about Firefox and other add-ons are from their own pages, checked <time datetime="2026-11-04">4 November 2026</time>; sources below.</p>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#built-in">What Firefox does on its own</a></li>
+        <li><a href="#addons">Which extensions test APIs</a></li>
+        <li><a href="#record">Record the calls a page makes</a></li>
+        <li><a href="#limits">What RequestFox does not do in Firefox</a></li>
+        <li><a href="#pick">Which one to use</a></li>
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#next">Next</a></li>
+      </ol>
+    </nav>
+    <div class="content">
+      <section class="block" id="built-in" aria-labelledby="built-in-title">
+        <h2 id="built-in-title">What can Firefox do on its own?</h2>
+        <p>Firefox's Network Monitor lists the requests a page makes, and a request you pick can be sent again without any add-on [1][2]:</p>
+        <ul>
+          <li><strong>Resend</strong> sends the request again as it was [1][2].</li>
+          <li><strong>Edit and Resend</strong> opens an editor where you change the method, address, headers or body, then press Send [1].</li>
+          <li><strong>Copy</strong> offers the request as a cURL command or as a fetch() call [2].</li>
+          <li><strong>Save All As HAR</strong> writes the listed requests to a HAR file [2].</li>
+          <li><strong>Block URL</strong> blocks the chosen address for later requests [2].</li>
+        </ul>
+        <p>It's the quickest way to try one call you can already see. It works one request at a time, though, and deciding which calls went wrong is up to you. The extensions below add more.</p>
+      </section>
+
+      <section class="block" id="addons" aria-labelledby="addons-title">
+        <h2 id="addons-title">Which Firefox extensions test APIs?</h2>
+        <p>These four are REST clients: you write a request and send it. The words in quotes are each listing's own summary, and the dates are the last update shown on Firefox Add-ons. They're listed in no order of merit.</p>
+        <div class="table-wrap" role="region" aria-labelledby="addons-title" tabindex="0">
+          <table class="cmp">
+            <thead><tr><th scope="col">Extension</th><th scope="col">What its listing says</th><th scope="col">Last updated</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">RESTer</th><td data-col="What its listing says">"A REST client for almost any web service." Sends requests with any method, address, body and headers; saves them in collections; keeps a history of requests and responses; Basic and OAuth 2 authorization [3]</td><td data-col="Last updated">August 2026</td></tr>
+              <tr><th scope="row">RESTED</th><td data-col="What its listing says">"A REST client for the rest of us." The common HTTP methods, headers, saved requests and collections, URL templates, Basic auth, and import from HAR or Postman collections [4]</td><td data-col="Last updated">December 2021</td></tr>
+              <tr><th scope="row">Apier</th><td data-col="What its listing says">"Fast API client for HTTP, GraphQL, SOAP, WebSocket, and Socket.IO." [5]</td><td data-col="Last updated">July 2026</td></tr>
+              <tr><th scope="row">API Request Tester</th><td data-col="What its listing says">"Test and debug API requests directly from your browser." [6]</td><td data-col="Last updated">June 2024</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A client is the right tool when you already know which request to send. RequestFox starts from the other end: it watches the calls your web app makes, so there's nothing to retype.</p>
+      </section>
+
+      <section class="block" id="record" aria-labelledby="record-title">
+        <h2 id="record-title">How do I record the API calls a page makes in Firefox?</h2>
+        <ol>
+          <li>Add RequestFox from <a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Firefox Add-ons</a> (Firefox 140 or later). There's no account to make.</li>
+          <li>Open the site you want to test. Open RequestFox's sidebar and press <span class="ui">Start Recording</span> (or press <kbd>Alt</kbd>&nbsp;<kbd>Shift</kbd>&nbsp;<kbd>S</kbd>; <kbd>Option</kbd>&nbsp;<kbd>Shift</kbd>&nbsp;<kbd>S</kbd> on a Mac). The first time, Firefox asks you to allow access to the site.</li>
+          <li>Use the page. Every fetch, XMLHttpRequest, WebSocket frame and server-sent event is listed as it starts, tied to the click or form submit that caused it.</li>
+          <li>Read the flags. A call that failed, was slow, fired twice or hid an error inside a 200 OK is marked, and its card says why.</li>
+          <li>Press <span class="ui">Replay</span> to send a call again, or choose <span class="ui">Edit and send again…</span> in its ··· menu to change it first. While recording, the call goes through the page, with its cookies.</li>
+        </ol>
+        <p>The full steps, with the search box and what to do when nothing shows up, are in <a href="guide-record-api-calls.html">How to record API calls</a>. Sessions stay in History, and you can export them as a HAR file, a Postman collection or an HTML report.</p>
+      </section>
+
+      <section class="block" id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">What RequestFox does not do in Firefox</h2>
+        <ul>
+          <li>Scripts that run before a request or after a response, and rewriting a request or response with a script, work in Chrome and Edge only: Firefox does not let extensions run code typed at runtime. Chaining values from one request to the next works in all three browsers.</li>
+          <li>Firefox has no debugger API for extensions, so there is no slow-down for the whole tab. Use a mock rule's Slow or Throttle mode for one endpoint instead.</li>
+          <li><span class="ui">Link a folder…</span> is not in Firefox, which gives extensions no folder picker. <span class="ui">Workspace as files (.zip)…</span> writes the same files, and <span class="ui">Import workspace…</span> reads them back.</li>
+          <li>Clicking a RequestFox notification opens the sidebar in the window you're looking at, which may not be the window being recorded.</li>
+          <li>It sees what a browser tab sends. Mobile and desktop apps need a proxy tool such as <a href="compare-proxy-tools.html">HTTP Toolkit, Proxyman or Charles</a>, and there is no team workspace or cloud sync: share work as files.</li>
+        </ul>
+        <p>Apart from these, recording, flags, mocks, checks and exports work the same in Firefox as in Chrome. <a href="features.html">The feature list</a> says which features are not in Firefox.</p>
+      </section>
+
+      <section class="block" id="pick" aria-labelledby="pick-title">
+        <h2 id="pick-title">Which one to use</h2>
+        <ul>
+          <li><strong>To try one call you can already see:</strong> Edit and Resend in the Network Monitor. Nothing to install.</li>
+          <li><strong>To write requests by hand and keep them:</strong> a REST client such as RESTer or RESTED.</li>
+          <li><strong>To test your own web app as you click through it, with the failed and slow calls flagged as you go:</strong> RequestFox.</li>
+        </ul>
+        <p>They fit together. Record in RequestFox, and use the built-in tools for a quick look at one request.</p>
+      </section>
+
+      <section class="block" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <ol class="sources">
+          <li>Firefox Source Docs, "Network request details". Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/request_details/index.html" rel="noopener noreferrer">firefox-source-docs.mozilla.org</a></li>
+          <li>Firefox Source Docs, "Network request list". Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/request_list/index.html" rel="noopener noreferrer">firefox-source-docs.mozilla.org</a></li>
+          <li>Firefox Add-ons, RESTer. Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://addons.mozilla.org/en-US/firefox/addon/rester/" rel="noopener noreferrer">addons.mozilla.org</a></li>
+          <li>Firefox Add-ons, RESTED. Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://addons.mozilla.org/en-US/firefox/addon/rested/" rel="noopener noreferrer">addons.mozilla.org</a></li>
+          <li>Firefox Add-ons, Apier. Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://addons.mozilla.org/en-US/firefox/addon/apier/" rel="noopener noreferrer">addons.mozilla.org</a></li>
+          <li>Firefox Add-ons, API Request Tester. Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://addons.mozilla.org/en-US/firefox/addon/api-request-tester/" rel="noopener noreferrer">addons.mozilla.org</a></li>
+        </ol>
+        <p class="note">Something here out of date? Add-ons change. Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we'll fix it.</p>
+      </section>
+
+      <section class="block" id="next" aria-labelledby="next-title">
+        <h2 id="next-title">Next</h2>
+        <ul class="cards">
+          <li><a href="guide-record-api-calls.html">Record API calls</a><p>Start, use the site, read the flags, keep the evidence.</p></li>
+          <li><a href="guide-replay-edit-request.html">Replay and edit a request</a><p>Send a recorded call again, as it was or changed.</p></li>
+          <li><a href="compare-devtools.html">RequestFox vs DevTools Network</a><p>The judging and the history, or the raw live view.</p></li>
+          <li><a href="guide-mock-api-response.html">Mock an API response</a><p>Return your own response, or make a call fail.</p></li>
+        </ul>
+        <p><a href="guides.html">All guides</a></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="final" aria-labelledby="final-title">
+    <h2 id="final-title">Record the calls of your own app in Firefox.</h2>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Add to Firefox, free</a>
+      <a class="btn btn-ghost btn-lg" href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Add to Chrome</a>
+      <a class="btn btn-ghost btn-lg" href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Add to Edge</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2.6 2.6 L9.1 7.5 Q12 6.5 14.9 7.5 L21.4 2.6 L20.5 10.4 L22.8 13.8 L14.7 18.7 L12 21.6 L9.3 18.7 L1.2 13.8 L3.5 10.4 Z M4.7 5.6 L7.9 8.1 L5.3 9.9 Z M19.3 5.6 L16.1 8.1 L18.7 9.9 Z M7.1 12.3 L10.5 13.1 L9.7 14.3 Z M16.9 12.3 L13.5 13.1 L14.3 14.3 Z"/></svg><span translate="no">RequestFox</span></a>
+        <p>A free API tester and network monitor for Chrome, Edge and Firefox. No account, no server, nothing sent to us.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Chrome Web Store</a></li>
+            <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Firefox Add-ons</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Edge Add-ons</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="guide-record-api-calls.html">Record API calls</a></li>
+            <li><a href="guide-mock-api-response.html">Mock an API response</a></li>
+            <li><a href="guide-replay-edit-request.html">Replay and edit a request</a></li>
+            <li><a href="guide-change-request-headers.html">Change a request header</a></li>
+            <li><a href="guide-api-checks-in-ci.html">API checks in CI</a></li>
+            <li><a href="guide-test-mcp-server.html">Test an MCP server</a></li>
+            <li><a href="cli.html">Command line</a></li>
+            <li><a href="guides.html">All guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="compare-postman.html">vs Postman</a></li>
+            <li><a href="compare-devtools.html">vs DevTools Network</a></li>
+            <li><a href="compare-bruno.html">vs Bruno</a></li>
+            <li><a href="compare-hoppscotch.html">vs Hoppscotch</a></li>
+            <li><a href="compare-requestly.html">vs Requestly</a></li>
+            <li><a href="postman-alternative-no-login.html">Postman alternatives</a></li>
+            <li><a href="compare.html">All comparisons</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>For</h2>
+          <ul>
+            <li><a href="use-qa-testers.html">QA testers</a></li>
+            <li><a href="use-frontend-developers.html">Frontend developers</a></li>
+            <li><a href="use-api-developers.html">API developers</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
+    <div class="foot-base">
+      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
+      
+    </div>
+  </div>
+</footer>
+</body>
+</html>

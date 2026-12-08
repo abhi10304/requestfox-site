@@ -1,0 +1,17 @@
+{
+  "panel": "0aaf4887dee0548ba66f32f640b817b563d1b9516eea7d11ad19f6856bc884f2",
+  "sources": [
+    "extension/sidepanel.html",
+    "extension/sidepanel.css",
+    "extension/lib/shared-tokens.css",
+    "extension/log-render.js",
+    "extension/_locales/en/messages.json"
+  ],
+  "lang": "hi",
+  "scenes": [
+    "recording",
+    "expanded",
+    "mock",
+    "compose-response"
+  ]
+}

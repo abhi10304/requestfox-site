@@ -1,0 +1,26 @@
+{
+  "panel": "e67de8beaddfea6c52cd6543f2ebf568e4756ac1f27f88dc024637a05a98898f",
+  "sources": [
+    "extension/sidepanel.html",
+    "extension/sidepanel.css",
+    "extension/lib/shared-tokens.css",
+    "extension/log-render.js",
+    "extension/_locales/en/messages.json"
+  ],
+  "scenes": [
+    "recording",
+    "expanded",
+    "compose-response",
+    "fault-editor",
+    "timeline",
+    "json-tree",
+    "contract-details",
+    "suites-export",
+    "history",
+    "postman-import-summary",
+    "copycode",
+    "ws-client",
+    "folder-linked",
+    "mock"
+  ]
+}
