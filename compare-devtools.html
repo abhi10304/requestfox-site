@@ -78,7 +78,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="compare.html">Compare</a></li><li><span aria-current="page">vs DevTools Network</span></li></ol></nav>
       <h1 id="title">RequestFox vs the DevTools Network panel</h1>
       <p class="answer">Use the <strong>DevTools Network panel</strong> for a raw, live view of everything one page loads, with nothing to install. Use <strong>RequestFox</strong> when you test a flow and want the API problems pointed out, each tied to your click, kept in History and ready to mock, replay or export.</p>
-      <p class="byline">Facts about DevTools are from Chrome's own documentation, checked <time datetime="2026-11-04">4 November 2026</time>; sources below. Written for RequestFox 2.6.0 by Abhishek Johri, who makes it.</p>
+      <p class="byline">Facts about DevTools are from Chrome's own documentation, checked <time datetime="2026-11-04">4 November 2026</time>; sources below. Written for RequestFox 2.7.0 by Abhishek Johri, who makes it.</p>
     </div>
   </section>
 
@@ -100,22 +100,23 @@
           <table class="cmp">
             <thead><tr><th scope="col">&nbsp;</th><th scope="col">RequestFox</th><th scope="col">DevTools Network panel</th></tr></thead>
             <tbody>
-              <tr><th scope="row">What it lists</th><td data-col="RequestFox">API calls: fetch, XMLHttpRequest, WebSocket, server-sent events, EventSource streams; as cards, a sortable table or a session Overview</td><td data-col="DevTools Network panel">Every resource the page loads [1]</td></tr>
+              <tr><th scope="row">What it lists</th><td data-col="RequestFox">API calls: fetch, XMLHttpRequest, WebSocket, server-sent events, EventSource streams; as cards, a sortable table or a session Overview; with Show page files on, also the page's scripts, styles, images and fonts</td><td data-col="DevTools Network panel">Every resource the page loads [1]</td></tr>
               <tr><th scope="row">Keeps the list</th><td data-col="RequestFox">Up to 50 sessions, plus 20 pinned, in History, to reopen and compare</td><td data-col="DevTools Network panel">Across page loads with Preserve log [2]</td></tr>
               <tr><th scope="row">Finding problems</th><td data-col="RequestFox">Flags failed, slow, duplicate and retried calls, N+1, errors inside a 200, expired tokens, changed shapes</td><td data-col="DevTools Network panel">You filter and read: by domain, status code and other properties, or inverted [2]</td></tr>
-              <tr><th scope="row">Changing responses</th><td data-col="RequestFox">Mock, fail, slow, throttle or pause a call, or in Chrome and Edge slow the whole tab; labelled in the log</td><td data-col="DevTools Network panel">Local overrides of content and response headers, saved in a folder you choose [3]</td></tr>
-              <tr><th scope="row">Export</th><td data-col="RequestFox">HTML report, HAR, CSV, JSON, Postman, Bruno, Insomnia, Hoppscotch, an API docs page, OpenAPI 3.0, tests, code in 15 languages</td><td data-col="DevTools Network panel">HAR (sensitive headers left out), Copy as cURL and as fetch [2]</td></tr>
+              <tr><th scope="row">Changing responses</th><td data-col="RequestFox">Mock, fail, slow, throttle or pause a call, or in Chrome and Edge slow the whole tab; labelled in the log. Mock this file answers a page's script, stylesheet, image or font with your own version, kept in the browser</td><td data-col="DevTools Network panel">Local overrides of content and response headers, saved in a folder you choose [3]</td></tr>
+              <tr><th scope="row">Export</th><td data-col="RequestFox">HTML report, HAR, CSV, JSON, Postman, Bruno, Insomnia, Hoppscotch, an API docs page, OpenAPI 3.0 and 3.1, tests, code in 20 languages</td><td data-col="DevTools Network panel">HAR (sensitive headers left out), Copy as cURL and as fetch [2]</td></tr>
               <tr><th scope="row">Browsers</th><td data-col="RequestFox">Chrome, Edge and Firefox</td><td data-col="DevTools Network panel">Chrome (Firefox has its own Network Monitor)</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="note">To answer a script or stylesheet with your own version, see <a href="guide-override-page-script-stylesheet.html">how to override a page's script or stylesheet</a>.</p>
       </section>
 
       <section class="block" id="devtools" aria-labelledby="devtools-title">
         <h2 id="devtools-title">Where DevTools is stronger</h2>
         <ul>
           <li>It is already there: nothing to install, no site access to allow.</li>
-          <li>It shows every resource (scripts, styles, images, fonts), not only API calls [1].</li>
+          <li>It shows every resource (scripts, styles, images, fonts) from the start [1]; RequestFox lists page files only once Show page files is on.</li>
           <li>Network throttling and request blocking for the whole page [1], built in and with nothing to allow. RequestFox's whole-tab throttle works in Chrome and Edge only, is optional and shows the browser's own debugging bar.</li>
           <li>Its EventStream tab filters an open stream's events with a regular expression [2]; RequestFox filters its rows with the log's search.</li>
         </ul>
@@ -135,7 +136,7 @@
 
       <section class="block" id="code" aria-labelledby="code-title">
         <h2 id="code-title">Copy a call as code</h2>
-        <p>DevTools copies a request as cURL or as fetch [2]. RequestFox copies any recorded or composed request as code in 15 languages, cURL for bash and Windows cmd included, and keeps <code>{{variables}}</code> that hold secrets as written.</p>
+        <p>DevTools copies a request as cURL or as fetch [2]. RequestFox copies any recorded or composed request as code in 20 languages, cURL for bash and Windows cmd included, and keeps <code>{{variables}}</code> that hold secrets as written.</p>
         <figure class="fig">
           <div class="shot">
             <picture><source srcset="img/copycode-dark.webp 1x, img/copycode-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="img/copycode-light.webp" srcset="img/copycode-light.webp 1x, img/copycode-light@2x.webp 2x" width="380" height="440" loading="lazy" alt="Copy as code open on a POST to /v1/cart, showing the request as Python requests code, with Copy and Close" /></picture>
@@ -150,7 +151,7 @@
           <li>Chrome for Developers, "Network features reference". Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://developer.chrome.com/docs/devtools/network/reference" rel="noopener noreferrer">developer.chrome.com</a></li>
           <li>Chrome for Developers, "Override web content and HTTP response headers locally". Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://developer.chrome.com/docs/devtools/overrides" rel="noopener noreferrer">developer.chrome.com</a></li>
         </ol>
-        <p class="note">Something here out of date? Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we will fix it.</p>
+        <p class="note">Something here out of date? Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we'll note it.</p>
       </section>
     </div>
   </div>
@@ -176,10 +177,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=compare-devtools" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=compare-devtools" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=compare-devtools" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -222,7 +226,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       
     </div>

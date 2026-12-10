@@ -62,8 +62,8 @@
   "url": "https://requestfox.accessisight.com/",
   "image": "https://requestfox.accessisight.com/img/og-index.jpg",
   "screenshot": "https://requestfox.accessisight.com/img/recording-light.webp",
-  "softwareVersion": "2.6.0",
-  "dateModified": "2026-12-07",
+  "softwareVersion": "2.7.0",
+  "dateModified": "2026-12-09",
   "isAccessibleForFree": true,
   "inLanguage": ["en", "ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "pt-BR", "ru", "tr", "zh-CN"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -78,6 +78,7 @@
     "Detects API contract drift when a response's JSON shape changes, and checks calls against a linked OpenAPI spec or GraphQL schema",
     "Per-endpoint checks on status, latency, fields, headers, a JSON Schema or XPath",
     "Replay and edit-and-replay any recorded request",
+    "Swaps a script or stylesheet a page loads for your own version, signs, hashes and encodes values in any field without a script (also in Firefox), jumps to anything with Ctrl+K, and saves a report with a screen video",
     "Mock responses, or make a call fail, slow down or pause for editing; rule sets and mock sets that stay on, request or response rewriting with a script, and slowing the whole tab (Chrome and Edge)",
     "Compose requests with environments, {{variables}}, auth helpers including OAuth 2.0 (with device code), OAuth 1.0a, JWT Bearer signing and AWS Signature v4, saved collections, a cookie jar, and several requests open at once",
     "Saved response examples and notes on requests, collections and folders",
@@ -85,7 +86,7 @@
     "Tests MCP servers, reads calls to language-model APIs, and can be driven by a local AI agent over MCP with every send waiting for a click; RequestFox itself runs without any AI model",
     "Advice on caching and compression, and a check that a response stays the same as last time",
     "Imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, OpenAPI 3 and Swagger 2 specs, WSDL, HAR files and cURL commands",
-    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 15 languages",
+    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 20 languages",
     "Generates Playwright and Cypress tests and k6, JMeter, Gatling and Locust load tests from recorded traffic",
     "Hides Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs by default",
     "Runs entirely in the browser: no account, no server, no analytics"
@@ -179,8 +180,8 @@
         <ul>
           <li>It sees what a browser tab sends. Mobile and desktop apps need a proxy tool such as <a href="compare-proxy-tools.html">HTTP Toolkit, Proxyman or Charles</a>.</li>
           <li>There's no team workspace or cloud sync, by design. You share work as files: collections, sessions, HAR and reports.</li>
-          <li>Scripts run in Chrome and Edge only: Firefox doesn't let extensions run code typed at runtime.</li>
-          <li>No native gRPC or MQTT client (gRPC-Web and Connect only).</li>
+          <li>Scripts run in Chrome and Edge only: Firefox doesn't let extensions run code typed at runtime; in Firefox, <a href="guide-sign-encode-values-in-requests.html">value helpers</a> do the common jobs.</li>
+          <li>No native gRPC client (gRPC-Web and Connect only), and MQTT only through a WebSocket URL.</li>
         </ul>
         <p><a href="compare.html">Every comparison, with sources</a></p>
       </div>
@@ -237,6 +238,7 @@
           <h3 id="r2">Change what the server sends back</h3>
           <p>Open a call and press Mock: its real status and body are there to change. Press Mock it, reload the page, and the page gets your response. A rule can also make a call fail, slow it down or pause it, without touching the backend. Rule sets and mock sets can stay on with nothing recording, until you turn them off.</p>
           <p>In Chrome and Edge you can also slow the whole tab, or rewrite a request or response with a script. Calls you changed carry a <span class="badge info" data-ui>Mocked</span> or <span class="badge info" data-ui>Simulated</span> label, so nobody mistakes them for real bugs.</p>
+          <p>With Show page files on, a script or stylesheet can be swapped for your own version too. <a href="guide-override-page-script-stylesheet.html">How to override a page's script or stylesheet</a></p>
           <p><a href="guide-mock-api-response.html">How to mock an API response</a></p>
         </div>
         <figure class="plate"><picture><source srcset="img/mock-dark.webp 1x, img/mock-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="img/mock-light.webp" srcset="img/mock-light.webp 1x, img/mock-light@2x.webp 2x" width="380" height="570" loading="lazy" alt="The Mock dialog on a recorded call: its status and body to change, and the Mock it button" /></picture></figure>
@@ -246,7 +248,7 @@
           <p class="eyebrow">03 Test</p>
           <h3 id="r3">Check it, then run the same checks in CI</h3>
           <p>Add checks to an endpoint: status, time, fields, headers or a JSON Schema, and chain saved requests into suites. The downloadable command-line tool runs them in your pipeline and fails the build when a check fails. You also get advice on caching and compression, and a check that a response stays the same as last time.</p>
-          <p>Collections come in from Postman, Insomnia, Bruno, Hoppscotch and Thunder Client, OpenAPI 3, Swagger 2, WSDL, HAR and cURL. They go back out as Postman collections, collections for Bruno, Insomnia and Hoppscotch, OpenAPI 3.0, an API docs page, code in 15 languages, or Playwright, Cypress, k6, JMeter, Gatling and Locust scripts.</p>
+          <p>Collections come in from Postman, Insomnia, Bruno, Hoppscotch and Thunder Client, OpenAPI 3, Swagger 2, WSDL, HAR and cURL. They go back out as Postman collections, collections for Bruno, Insomnia and Hoppscotch, OpenAPI 3.0, an API docs page, code in 20 languages, or Playwright, Cypress, k6, JMeter, Gatling and Locust scripts.</p>
           <p><a href="guide-api-checks-in-ci.html">How to run your API checks in CI</a></p>
         </div>
         <figure class="term">
@@ -279,6 +281,10 @@
           </div>
         </div>
       </article>
+      <figure class="film">
+        <video controls preload="none" muted playsinline poster="img/requestfox-mock-poster.webp" width="960" height="540" aria-describedby="film-text"><source src="img/requestfox-mock.mp4" type="video/mp4" /></video>
+        <figcaption id="film-text">20 seconds, no sound: press Mock on a failed call, change the response, reload the page, and the page gets your response.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -297,7 +303,7 @@
   <section class="sect numbers" id="facts" aria-labelledby="facts-title">
     <div class="wrap">
       <h2 id="facts-title" class="sr">Facts</h2>
-      <p class="figures">It reads collections from <b>5&nbsp;other API apps</b>, writes code in <b>15&nbsp;languages</b>, turns a recording into tests for <b>6&nbsp;tools</b>, and speaks <b>14&nbsp;languages</b>. It costs <b>nothing</b>.</p>
+      <p class="figures">It reads collections from <b>5&nbsp;other API apps</b>, writes code in <b>20&nbsp;languages</b>, turns a recording into tests for <b>6&nbsp;tools</b>, and speaks <b>14&nbsp;languages</b>. It costs <b>nothing</b>.</p>
       <dl class="spec">
         <div><dt>Works in</dt><dd>Google Chrome and Microsoft Edge (side panel), Mozilla Firefox (sidebar)</dd></div>
         <div><dt>Price</dt><dd>Free, no paid tier</dd></div>
@@ -305,7 +311,7 @@
         <div><dt>Where your data lives</dt><dd>In your browser. There is no RequestFox server and no analytics.</dd></div>
         <div><dt>Secrets</dt><dd>Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs hidden by default</dd></div>
         <div><dt>Interface languages</dt><dd>14</dd></div>
-        <div><dt>Version</dt><dd>2.6.0, <a href="changelog.html">what changed</a></dd></div>
+        <div><dt>Version</dt><dd>2.7.0, <a href="changelog.html">what changed</a></dd></div>
         <div><dt>Licence</dt><dd>Free to use, but not open source: copying it is not allowed (<a href="licence.html">the licence</a>). The code ships readable inside the extension, so you can check it yourself.</dd></div>
         <div><dt>Made by</dt><dd>AccessiSight</dd></div>
       </dl>
@@ -320,6 +326,7 @@
       <div class="qa-open"><h3>Does RequestFox use AI?</h3><div class="a"><p>No. RequestFox runs no AI model. It can test the AI tools you build: MCP servers, and the calls a page makes to a language-model API. With MCP control switched on, which is off by default, an AI agent on your own computer can drive it, and every send waits for your click.</p></div></div>
       <div class="qa-open"><h3>Is there a free Postman alternative that runs in the browser?</h3><div class="a"><p>RequestFox is a free browser extension with Compose: environments, {{variables}}, auth helpers including OAuth 2.0, and saved collections. It imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, and exports to Postman, Bruno, Insomnia and Hoppscotch. Unlike a standalone client, it also records the calls your web app makes. It has no cloud workspace or team sync.</p></div></div>
       <div class="qa-open"><h3>How is RequestFox different from the DevTools Network panel?</h3><div class="a"><p>DevTools shows every request and leaves the judging to you. RequestFox flags failed, slow, duplicate and retried calls as they happen, ties each one to the click that caused it, checks your per-endpoint rules, and keeps sessions in History so you can compare today's run with yesterday's. DevTools is better for a raw, live view of everything a page loads.</p></div></div>
+      <div class="qa-open"><h3>Why does the browser show a warning when I install RequestFox or press Start?</h3><div class="a"><p>At install, Chrome and Edge say RequestFox can “Read your browsing history”, and Firefox says “Access browser tabs”. That is one permission, <code>tabs</code>: RequestFox reads the address and title of the tabs you record and of the tab in front, to name a recording and show which page made a call. It keeps no list of the pages you visit. Each other permission does one job, such as <code>storage</code> keeping your settings here. When you first press Start Recording, the browser asks for access to websites; you can take it back in the extension settings. Nothing it reads leaves your device. Every permission is listed in the <a href="privacy.html#permissions">privacy policy</a>.</p></div></div>
       <p class="more"><a href="faq.html">More questions and answers</a></p>
     </div>
   </section>
@@ -343,10 +350,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -389,7 +399,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="./" hreflang="en" lang="en" aria-current="true">English</a> · <a href="es/" hreflang="es" lang="es">Español</a> · <a href="hi/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="zh-cn/" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="fr/" hreflang="fr" lang="fr">Français</a> · <a href="ru/" hreflang="ru" lang="ru">Русский</a> · <a href="ja/" hreflang="ja" lang="ja">日本語</a> · <a href="de/" hreflang="de" lang="de">Deutsch</a> · <a href="ko/" hreflang="ko" lang="ko">한국어</a> · <a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="it/" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

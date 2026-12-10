@@ -66,7 +66,7 @@
       "name": "What is a good API testing add-on for Firefox?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "RequestFox runs in Firefox 140 or later as a sidebar, with the same recording, flags, mocks, checks and exports as in Chrome. Three things don't run there: scripts (pre-request and post-response scripts, and rewriting a request or response with a script), because Firefox does not let extensions run code typed at runtime; Slow down the whole tab, which needs the browser's debugger; and Link a folder…, because Firefox gives extensions no folder picker. Export → Workspace as files (.zip)… saves the same files. Clicking a notification opens the sidebar in the window you are looking at, which may not be the one being recorded."
+        "text": "RequestFox runs in Firefox 140 or later as a sidebar, with the same recording, flags, mocks, checks and exports as in Chrome. Three things don't run there: scripts (pre-request and post-response scripts, and rewriting a request or response with a script), because Firefox does not let extensions run code typed at runtime; Slow down the whole tab, which needs the browser's debugger; and Link a folder…, because Firefox gives extensions no folder picker. Export → Workspace as files (.zip)… saves the same files. Value helpers do common jobs with no script. A notification opens the sidebar in the window you are looking at, which may not be the recorded one."
       }
     },
     {
@@ -143,6 +143,22 @@
     },
     {
       "@type": "Question",
+      "name": "How do I change a JavaScript or CSS file on a live site without a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In RequestFox, a browser extension for Chrome, Edge and Firefox, turn on Show page files, start recording and reload the page. Press Mock on the file's card, change the text in Your version of this file, press Mock it, then reload: the page gets your version. How to override a page's script or stylesheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I sign or hash a value in a request without a script?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In RequestFox, a browser extension for Chrome, Edge and Firefox, type {{$ in the URL, a header, the body or an Auth field and pick a value helper from the list. Write it like {{$base64(\"text\")}}. It is filled in when you send, in every browser, with no script. How to sign and encode values in requests."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Can I turn browser traffic into load tests?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -154,7 +170,7 @@
       "name": "How do I export network requests as HAR, Postman or OpenAPI?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "RequestFox exports a recorded session as a HAR file, a Postman collection, an OpenAPI 3.0 spec built from the calls, CSV, session JSON or a self-contained HTML report. Your saved collections export for Bruno, Insomnia or Hoppscotch, or as one API docs page (Export docs). It also copies any single request as code in 15 languages, cURL for bash and Windows cmd included. Authorization headers, cookies, passwords and tokens are hidden by default, and an export that still holds a secret asks first."
+        "text": "RequestFox exports a recorded session as a HAR file, a Postman collection, an OpenAPI 3.0 spec built from the calls, CSV, session JSON or a self-contained HTML report. Your saved collections export for Bruno, Insomnia or Hoppscotch, as OpenAPI 3.1 or 3.0 (YAML), or as one API docs page (Export docs). It also copies any single request as code in 20 languages, cURL for bash and Windows cmd included. Authorization headers, cookies, passwords and tokens are hidden by default, and an export that still holds a secret asks first."
       }
     },
     {
@@ -175,10 +191,18 @@
     },
     {
       "@type": "Question",
-      "name": "Is RequestFox free?",
+      "name": "Why does the browser show a warning when I install RequestFox or press Start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "RequestFox is free, and our promise is written here: nothing you can use for free today will be put behind a paywall later. It has no ads, no account and no paid tier. Its code is not open source: it is free to use, and copying it is not allowed (read the licence). The code ships readable inside the extension, so you can check it yourself."
+        "text": "At install, Chrome and Edge say RequestFox can “Read your browsing history”, and Firefox says “Access browser tabs”. That is one permission, tabs: RequestFox reads the address and title of the tabs you record and of the tab in front, to name a recording and show which page made a call. It keeps no list of the pages you visit. Each other permission does one job, such as storage keeping your settings here. When you first press Start Recording, the browser asks for access to websites; you can take it back in the extension settings. Nothing it reads leaves your device. Every permission is listed in the privacy policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is RequestFox really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RequestFox is free and stays free. Version 2.7 is complete: every feature is in it for everyone. Our promise is written here: nothing you can use for free today will be put behind a paywall later. It has no ads, no account and no paid tier. Its code is not open source: it is free to use, and copying it is not allowed (read the licence). The code ships readable inside the extension, so you can check it yourself. Ways to help that cost nothing."
       }
     },
     {
@@ -214,7 +238,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><span aria-current="page">FAQ</span></li></ol></nav>
       <h1 id="title">Which API testing extension should I use?</h1>
       <p class="answer">Answers to the questions people ask about testing APIs in the browser. Where another tool fits the job better, that tool is named.</p>
-      <p class="byline">Written for RequestFox 2.6.0 by Abhishek Johri, who makes it.</p>
+      <p class="byline">Written for RequestFox 2.7.0 by Abhishek Johri, who makes it.</p>
     </div>
   </section>
 
@@ -232,7 +256,7 @@
       <section class="block" id="choose" aria-labelledby="choose-title">
         <h2 id="choose-title">Choosing a tool</h2>
         <details class="qa" open><summary>What is the best API testing extension for Chrome?</summary><p>It depends on the job. To test the API calls a web app makes while you use it, and have its failed, slow and duplicate calls flagged while you test, use RequestFox. For a raw look at everything one page load does, the built-in DevTools Network panel needs no install. To build and share API collections across a team, Postman is the usual choice; to keep them as files in git, Bruno; for always-on rules that redirect or rewrite traffic, Requestly.</p></details>
-        <details class="qa"><summary>What is a good API testing add-on for Firefox?</summary><p>RequestFox runs in Firefox 140 or later as a sidebar, with the same recording, flags, mocks, checks and exports as in Chrome. Three things don't run there: scripts (pre-request and post-response scripts, and rewriting a request or response with a script), because Firefox does not let extensions run code typed at runtime; Slow down the whole tab, which needs the browser's debugger; and Link a folder…, because Firefox gives extensions no folder picker. Export → Workspace as files (.zip)… saves the same files. Clicking a notification opens the sidebar in the window you are looking at, which may not be the one being recorded.</p></details>
+        <details class="qa"><summary>What is a good API testing add-on for Firefox?</summary><p>RequestFox runs in Firefox 140 or later as a sidebar, with the same recording, flags, mocks, checks and exports as in Chrome. Three things don't run there: scripts (pre-request and post-response scripts, and rewriting a request or response with a script), because Firefox does not let extensions run code typed at runtime; Slow down the whole tab, which needs the browser's debugger; and Link a folder…, because Firefox gives extensions no folder picker. Export → Workspace as files (.zip)… saves the same files. Value helpers do common jobs with no script. A notification opens the sidebar in the window you are looking at, which may not be the recorded one.</p></details>
         <details class="qa"><summary>Is there a free Postman alternative that runs in the browser?</summary><p>RequestFox is a free browser extension with Compose: environments, {{variables}}, auth helpers including OAuth 2.0, and saved collections. It imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, and exports to Postman, Bruno, Insomnia and Hoppscotch. Unlike a standalone client, it also records the calls your web app makes. It has no cloud workspace or team sync.</p></details>
         <details class="qa"><summary>How is RequestFox different from the DevTools Network panel?</summary><p>DevTools shows every request and leaves the judging to you. RequestFox flags failed, slow, duplicate and retried calls as they happen, ties each one to the click that caused it, checks your per-endpoint rules, and keeps sessions in History so you can compare today's run with yesterday's. DevTools is better for a raw, live view of everything a page loads.</p></details>
       </section>
@@ -250,15 +274,18 @@
       <section class="block" id="do" aria-labelledby="do-title">
         <h2 id="do-title">Mocking, exporting and testing</h2>
         <details class="qa"><summary>How do I mock an API response in Chrome without a backend?</summary><p>In RequestFox, record the call and press Mock on its card. The dialog holds the call's real status and body: change them and press Mock it. Reload the page or repeat the action, and the page's fetch and XMLHttpRequest calls get your response, with the call's headers. A fault rule can instead make a call fail like a dropped connection, add delay, or pause it so you can edit the request or response. Mocked responses say Mocked in the log.</p></details>
+        <details class="qa"><summary>How do I change a JavaScript or CSS file on a live site without a server?</summary><p>In RequestFox, a browser extension for Chrome, Edge and Firefox, turn on Show page files, start recording and reload the page. Press Mock on the file's card, change the text in Your version of this file, press Mock it, then reload: the page gets your version. <a href="guide-override-page-script-stylesheet.html">How to override a page's script or stylesheet</a>.</p></details>
+        <details class="qa"><summary>How do I sign or hash a value in a request without a script?</summary><p>In RequestFox, a browser extension for Chrome, Edge and Firefox, type {{$ in the URL, a header, the body or an Auth field and pick a value helper from the list. Write it like {{$base64("text")}}. It is filled in when you send, in every browser, with no script. <a href="guide-sign-encode-values-in-requests.html">How to sign and encode values in requests</a>.</p></details>
         <details class="qa"><summary>Can I turn browser traffic into load tests?</summary><p>Yes. After a recording, RequestFox's Performance panel turns the recorded endpoints into a runnable k6, JMeter, Gatling or Locust script, with your chosen users, ramp-up and duration, and each endpoint's measured p95 latency as its pass/fail threshold. It can also export end-to-end tests for Playwright or Cypress.</p></details>
-        <details class="qa"><summary>How do I export network requests as HAR, Postman or OpenAPI?</summary><p>RequestFox exports a recorded session as a HAR file, a Postman collection, an OpenAPI 3.0 spec built from the calls, CSV, session JSON or a self-contained HTML report. Your saved collections export for Bruno, Insomnia or Hoppscotch, or as one API docs page (Export docs). It also copies any single request as code in 15 languages, cURL for bash and Windows cmd included. Authorization headers, cookies, passwords and tokens are hidden by default, and an export that still holds a secret asks first.</p></details>
+        <details class="qa"><summary>How do I export network requests as HAR, Postman or OpenAPI?</summary><p>RequestFox exports a recorded session as a HAR file, a Postman collection, an OpenAPI 3.0 spec built from the calls, CSV, session JSON or a self-contained HTML report. Your saved collections export for Bruno, Insomnia or Hoppscotch, as OpenAPI 3.1 or 3.0 (YAML), or as one API docs page (Export docs). It also copies any single request as code in 20 languages, cURL for bash and Windows cmd included. Authorization headers, cookies, passwords and tokens are hidden by default, and an export that still holds a secret asks first.</p></details>
         <details class="qa"><summary>Can RequestFox send a request to any API?</summary><p>While recording, Compose and Replay send through the page you are testing, with its cookies and session. With nothing recording, Compose sends the request itself, without any page's cookies, after the browser asks once for that site. When an API blocks the page's origin (CORS), Compose offers Send from the extension instead, and a Replay is sent again from the extension by itself: no page cookies, marked From extension in the log. Copy as code also turns any request into cURL or another language to run outside the browser.</p></details>
       </section>
 
       <section class="block" id="trust" aria-labelledby="trust-title">
         <h2 id="trust-title">Privacy and cost</h2>
         <details class="qa"><summary>Does RequestFox send my data anywhere?</summary><p>No. Everything RequestFox records stays in your browser's storage on your device. No RequestFox server, no analytics, no account. Authorization headers, cookies, passwords and tokens are hidden by default in everything RequestFox keeps, logs or exports. Compose shows your own request's response as it came, and its Recent list keeps your last 100 sends, redacted, on this device until you press Clear. The browser asks for access to a site only when you act on it: Start Recording, a send from Compose, a suite run, a URL import, turning on a rule set, a mock set or a site's cookie jar, or connecting to an MCP server.</p></details>
-        <details class="qa"><summary>Is RequestFox free?</summary><p>RequestFox is free, and our promise is written here: nothing you can use for free today will be put behind a paywall later. It has no ads, no account and no paid tier. Its code is not open source: it is free to use, and copying it is not allowed (<a href="licence.html">read the licence</a>). The code ships readable inside the extension, so you can <a href="privacy.html#check">check it yourself</a>.</p></details>
+        <details class="qa"><summary>Why does the browser show a warning when I install RequestFox or press Start?</summary><p>At install, Chrome and Edge say RequestFox can “Read your browsing history”, and Firefox says “Access browser tabs”. That is one permission, <code>tabs</code>: RequestFox reads the address and title of the tabs you record and of the tab in front, to name a recording and show which page made a call. It keeps no list of the pages you visit. Each other permission does one job, such as <code>storage</code> keeping your settings here. When you first press Start Recording, the browser asks for access to websites; you can take it back in the extension settings. Nothing it reads leaves your device. Every permission is listed in the <a href="privacy.html#permissions">privacy policy</a>.</p></details>
+        <details class="qa"><summary>Is RequestFox really free?</summary><p>RequestFox is free and stays free. Version 2.7 is complete: every feature is in it for everyone. Our promise is written here: nothing you can use for free today will be put behind a paywall later. It has no ads, no account and no paid tier. Its code is not open source: it is free to use, and copying it is not allowed (<a href="licence.html">read the licence</a>). The code ships readable inside the extension, so you can <a href="privacy.html#check">check it yourself</a>. <a href="support.html">Ways to help that cost nothing</a>.</p></details>
         <details class="qa"><summary>Which languages does RequestFox speak?</summary><p>The interface is available in 14 languages: English, Arabic (right to left), Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish and Turkish. It follows the browser's language, or you can pick one in Settings.</p></details>
       </section>
     </div>
@@ -286,10 +313,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=faq" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=faq" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=faq" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -332,7 +362,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       
     </div>

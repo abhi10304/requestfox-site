@@ -121,7 +121,7 @@
     "url": "https://requestfox.accessisight.com/"
   },
   "datePublished": "2026-11-17",
-  "dateModified": "2026-12-06"
+  "dateModified": "2026-12-09"
 }</script>
 </head>
 <body>
@@ -147,7 +147,7 @@
         <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="./">Inicio</a></li><li><a href="../guides.html">Guías</a></li><li><span aria-current="page">Simular una respuesta de API</span></li></ol></nav>
         <h1 id="title">Cómo simular una respuesta de API sin backend</h1>
         <p class="answer">RequestFox es una extensión del navegador que simula una respuesta de API sin backend: abre una llamada grabada y pulsa «Simular» en su tarjeta, cambia el estado o el cuerpo si quieres, pulsa «Simular» y recarga la página. A partir de ahí la página recibe tu respuesta en lugar de la del servidor, en las llamadas que hace con fetch y XMLHttpRequest, y la llamada lleva la etiqueta «Simulada». Las local overrides de Chrome DevTools y Mock Service Worker son otras dos formas; abajo las comparamos.</p>
-        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · Para RequestFox 2.6.0, revisado el <time datetime="2026-12-07">7 de diciembre de 2026</time>.</p>
+        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · Para RequestFox 2.7.0, revisado el <time datetime="2026-12-09">9 de diciembre de 2026</time>.</p>
       </div>
       <figure class="fig">
         <div class="shot">
@@ -220,7 +220,10 @@
           <li><strong>Simular</strong>: devuelve la respuesta que escribas.</li>
           <li><strong>Punto de interrupción (solicitud)</strong> o <strong>Punto de interrupción (respuesta)</strong>: detiene la llamada para que la edites antes de que siga.</li>
           <li><strong>Ciclo</strong>: responde de forma distinta en cada llamada.</li>
+          <li><strong>Cambiar la respuesta</strong>: la llamada real sale y la página recibe su respuesta con lo que encuentres reemplazado. Sin script, en todos los navegadores.</li>
+          <li><strong>Nunca responde</strong>: retiene la llamada como si el servidor nunca respondiera.</li>
         </ul>
+        <p>Una regla puede esperar a una cabecera de la solicitud: <span class="ui">Solo cuando la solicitud tiene esta cabecera</span>.</p>
         <p>Las llamadas que rompiste a propósito llevan la etiqueta «Inyectada».</p>
         <figure class="fig">
           <div class="shot">
@@ -232,7 +235,7 @@
 
       <section class="block" id="done" aria-labelledby="done-title">
         <h2 id="done-title">Cuando termines</h2>
-        <p>La tarjeta de la llamada dice «Simulada»: pulsa esa etiqueta para editar la respuesta, mantenerla activa sin grabar, desactivarla o eliminar la simulación. Después de «Detener» dice «Simulación en pausa»: la simulación espera a la siguiente grabación. Mientras haya alguna regla activa, la barra de grabación dice «Simulaciones activas (n)»; pulsa ahí para ver todas las reglas. Una simulación solo responde mientras RequestFox graba la pestaña, salvo que la mantengas activa sin grabar, y solo a las llamadas que la página hace con fetch o XMLHttpRequest (no a las de un worker, ni a imágenes ni scripts).</p>
+        <p>La tarjeta de la llamada dice «Simulada»: pulsa esa etiqueta para editar la respuesta, mantenerla activa sin grabar, desactivarla o eliminar la simulación. Después de «Detener» dice «Simulación en pausa»: la simulación espera a la siguiente grabación. Mientras haya alguna regla activa, la barra de grabación dice «Simulaciones activas (n)»; pulsa ahí para ver todas las reglas. Una simulación solo responde mientras RequestFox graba la pestaña, salvo que la mantengas activa sin grabar, y solo a las llamadas que la página hace con fetch o XMLHttpRequest (no a las de un worker). Para un script, una hoja de estilos, una imagen o una fuente, usa <a href="../guide-override-page-script-stylesheet.html">Simular este archivo</a>.</p>
       </section>
 
       <section class="block" id="other-ways" aria-labelledby="other-ways-title">
@@ -244,7 +247,7 @@
             <tbody>
               <tr><th scope="row">Dónde vive</th><td data-col="Local overrides de DevTools">En Chrome DevTools; los cambios se guardan como archivos en una carpeta que eliges [1]</td><td data-col="Mock Service Worker">Una biblioteca en el código de tu propio proyecto [2]</td><td data-col="Regla de simulación de RequestFox">En la extensión, junto a tu página</td></tr>
               <tr><th scope="row">Necesita el código de la aplicación</th><td data-col="Local overrides de DevTools">No; puede simular recursos a los que no tienes acceso [1]</td><td data-col="Mock Service Worker">Sí</td><td data-col="Regla de simulación de RequestFox">No</td></tr>
-              <tr><th scope="row">Qué cambia</th><td data-col="Local overrides de DevTools">El contenido y las cabeceras de una respuesta, incluidas las respuestas de XHR y fetch [1]</td><td data-col="Mock Service Worker">Las solicitudes que hace tu aplicación: las intercepta, las observa y las cambia [2]</td><td data-col="Regla de simulación de RequestFox">El estado, las cabeceras y el cuerpo de una llamada que grabó; o hace que una llamada falle, vaya lenta o se detenga</td></tr>
+              <tr><th scope="row">Qué cambia</th><td data-col="Local overrides de DevTools">El contenido y las cabeceras de una respuesta, incluidas las respuestas de XHR y fetch [1]</td><td data-col="Mock Service Worker">Las solicitudes que hace tu aplicación: las intercepta, las observa y las cambia [2]</td><td data-col="Regla de simulación de RequestFox">El estado, las cabeceras y el cuerpo de una llamada que grabó; o hace que una llamada falle, vaya lenta o se detenga; «Simular este archivo» cambia un script, una hoja de estilos, una imagen o una fuente de la página</td></tr>
               <tr><th scope="row">Conviene saber</th><td data-col="Local overrides de DevTools">Desactiva la caché del navegador mientras las overrides están activas [1]</td><td data-col="Mock Service Worker">En el navegador usa la API de Service Worker; en Node.js funciona de otra manera [2]</td><td data-col="Regla de simulación de RequestFox">Cambia las llamadas fetch y XMLHttpRequest que hace la página, y las etiqueta como «Simulada» o «Inyectada»</td></tr>
             </tbody>
           </table>
@@ -285,13 +288,14 @@
           <li>Postman Docs, «Mock APIs and their dependencies in Postman». Revisado el <time datetime="2026-12-06">6 de diciembre de 2026</time>. <a href="https://learning.postman.com/docs/design-apis/mock-apis/overview/" rel="noopener noreferrer">learning.postman.com</a></li>
           <li>Postman Docs, «Create a Postman mock server from a mock or a collection». Revisado el <time datetime="2026-12-06">6 de diciembre de 2026</time>. <a href="https://learning.postman.com/docs/design-apis/mock-apis/set-up-mock-servers/" rel="noopener noreferrer">learning.postman.com</a></li>
         </ol>
-        <p class="note">¿Algo aquí está desactualizado? Escríbenos a la dirección de la <a href="../privacy.html#contact">política de privacidad</a> y lo corregiremos.</p>
+        <p class="note">¿Algo aquí está desactualizado? Escríbenos a la dirección de la <a href="../privacy.html#contact">política de privacidad</a> y lo anotaremos.</p>
       </section>
 
       <section class="block" id="next" aria-labelledby="next-title">
         <h2 id="next-title">Siguiente</h2>
         <ul class="cards">
           <li><a href="../guide-replay-edit-request.html">Repetir y editar una solicitud</a><p>Vuelve a enviar una llamada grabada, con cambios o sin ellos.</p></li>
+          <li><a href="../guide-override-page-script-stylesheet.html">Reemplazar el script o la hoja de estilos de una página</a><p>Cambia un archivo JavaScript o CSS que carga la página por tu propia versión.</p></li>
           <li><a href="../use-frontend-developers.html">Para desarrolladores frontend</a><p>Estados de carga, vacío y error sin el backend.</p></li>
         </ul>
         <p><a href="../guides.html">Guías</a></p>
@@ -311,10 +315,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-es" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-es" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-es" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -357,7 +364,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../guide-mock-api-response.html" hreflang="en" lang="en">English</a> · <a href="guide-mock-api-response.html" hreflang="es" lang="es" aria-current="true">Español</a> · <a href="../hi/guide-mock-api-response.html" hreflang="hi" lang="hi">हिन्दी</a> · <a href="../zh-cn/guide-mock-api-response.html" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/guide-mock-api-response.html" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/guide-mock-api-response.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/guide-mock-api-response.html" hreflang="fr" lang="fr">Français</a> · <a href="../ru/guide-mock-api-response.html" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/guide-mock-api-response.html" hreflang="ja" lang="ja">日本語</a> · <a href="../de/guide-mock-api-response.html" hreflang="de" lang="de">Deutsch</a> · <a href="../ko/guide-mock-api-response.html" hreflang="ko" lang="ko">한국어</a> · <a href="../id/guide-mock-api-response.html" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/guide-mock-api-response.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/guide-mock-api-response.html" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

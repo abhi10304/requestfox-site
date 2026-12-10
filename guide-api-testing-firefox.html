@@ -75,7 +75,7 @@
     "url": "https://requestfox.accessisight.com/"
   },
   "datePublished": "2026-11-04",
-  "dateModified": "2026-12-06"
+  "dateModified": "2026-12-09"
 }</script>
 </head>
 <body>
@@ -101,7 +101,7 @@
       <h1 id="title">API testing in Firefox: what is built in and which extensions help</h1>
       <p class="answer">Firefox can test an API call with no add-on: in the Network Monitor, choose Edit and Resend on a request and send it again. For more, RESTer and RESTED let you write requests by hand, and <strong>RequestFox</strong>, a browser extension, records the calls your web app makes and flags the ones that went wrong.</p>
       <p class="answer-more">Edit and Resend lets you change the request's method, address, headers or body before you send it again. RESTer and RESTED are REST clients: you write each request by hand.</p>
-      <p class="byline">By <a href="about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a>. For RequestFox 2.6.0, checked <time datetime="2026-12-07">7 December 2026</time>. Facts about Firefox and other add-ons are from their own pages, checked <time datetime="2026-11-04">4 November 2026</time>; sources below.</p>
+      <p class="byline">By <a href="about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a>. For RequestFox 2.7.0, checked <time datetime="2026-12-09">9 December 2026</time>. Facts about Firefox and other add-ons are from their own pages, checked <time datetime="2026-11-04">4 November 2026</time>; sources below.</p>
     </div>
   </section>
 
@@ -137,12 +137,12 @@
         <p>These four are REST clients: you write a request and send it. The words in quotes are each listing's own summary, and the dates are the last update shown on Firefox Add-ons. They're listed in no order of merit.</p>
         <div class="table-wrap" role="region" aria-labelledby="addons-title" tabindex="0">
           <table class="cmp">
-            <thead><tr><th scope="col">Extension</th><th scope="col">What its listing says</th><th scope="col">Last updated</th></tr></thead>
+            <thead><tr><th scope="col">Extension</th><th scope="col">What its listing says</th><th scope="col">Last updated, as listed when checked</th></tr></thead>
             <tbody>
-              <tr><th scope="row">RESTer</th><td data-col="What its listing says">"A REST client for almost any web service." Sends requests with any method, address, body and headers; saves them in collections; keeps a history of requests and responses; Basic and OAuth 2 authorization [3]</td><td data-col="Last updated">August 2026</td></tr>
-              <tr><th scope="row">RESTED</th><td data-col="What its listing says">"A REST client for the rest of us." The common HTTP methods, headers, saved requests and collections, URL templates, Basic auth, and import from HAR or Postman collections [4]</td><td data-col="Last updated">December 2021</td></tr>
-              <tr><th scope="row">Apier</th><td data-col="What its listing says">"Fast API client for HTTP, GraphQL, SOAP, WebSocket, and Socket.IO." [5]</td><td data-col="Last updated">July 2026</td></tr>
-              <tr><th scope="row">API Request Tester</th><td data-col="What its listing says">"Test and debug API requests directly from your browser." [6]</td><td data-col="Last updated">June 2024</td></tr>
+              <tr><th scope="row">RESTer</th><td data-col="What its listing says">"A REST client for almost any web service." Sends requests with any method, address, body and headers; saves them in collections; keeps a history of requests and responses; Basic and OAuth 2 authorization [3]</td><td data-col="Last updated, as listed when checked">August 2026</td></tr>
+              <tr><th scope="row">RESTED</th><td data-col="What its listing says">"A REST client for the rest of us." The common HTTP methods, headers, saved requests and collections, URL templates, Basic auth, and import from HAR or Postman collections [4]</td><td data-col="Last updated, as listed when checked">December 2021</td></tr>
+              <tr><th scope="row">Apier</th><td data-col="What its listing says">"Fast API client for HTTP, GraphQL, SOAP, WebSocket, and Socket.IO." [5]</td><td data-col="Last updated, as listed when checked">July 2026</td></tr>
+              <tr><th scope="row">API Request Tester</th><td data-col="What its listing says">"Test and debug API requests directly from your browser." [6]</td><td data-col="Last updated, as listed when checked">June 2024</td></tr>
             </tbody>
           </table>
         </div>
@@ -164,9 +164,10 @@
       <section class="block" id="limits" aria-labelledby="limits-title">
         <h2 id="limits-title">What RequestFox does not do in Firefox</h2>
         <ul>
-          <li>Scripts that run before a request or after a response, and rewriting a request or response with a script, work in Chrome and Edge only: Firefox does not let extensions run code typed at runtime. Chaining values from one request to the next works in all three browsers.</li>
+          <li>Scripts that run before a request or after a response, and rewriting a request or response with a script, work in Chrome and Edge only: Firefox does not let extensions run code typed at runtime. Chaining values from one request to the next works in all three browsers, and <a href="guide-sign-encode-values-in-requests.html">value helpers</a> hash, sign and encode with no script in Firefox too.</li>
           <li>Firefox has no debugger API for extensions, so there is no slow-down for the whole tab. Use a mock rule's Slow or Throttle mode for one endpoint instead.</li>
           <li><span class="ui">Link a folder…</span> is not in Firefox, which gives extensions no folder picker. <span class="ui">Workspace as files (.zip)…</span> writes the same files, and <span class="ui">Import workspace…</span> reads them back.</li>
+          <li><span class="ui">Mock this file</span> needs the file to still be on the server: in Firefox RequestFox changes what the server sends. In Chrome and Edge a missing file can be answered too.</li>
           <li>Clicking a RequestFox notification opens the sidebar in the window you're looking at, which may not be the window being recorded.</li>
           <li>It sees what a browser tab sends. Mobile and desktop apps need a proxy tool such as <a href="compare-proxy-tools.html">HTTP Toolkit, Proxyman or Charles</a>, and there is no team workspace or cloud sync: share work as files.</li>
         </ul>
@@ -193,7 +194,7 @@
           <li>Firefox Add-ons, Apier. Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://addons.mozilla.org/en-US/firefox/addon/apier/" rel="noopener noreferrer">addons.mozilla.org</a></li>
           <li>Firefox Add-ons, API Request Tester. Checked <time datetime="2026-11-04">4 November 2026</time>. <a href="https://addons.mozilla.org/en-US/firefox/addon/api-request-tester/" rel="noopener noreferrer">addons.mozilla.org</a></li>
         </ol>
-        <p class="note">Something here out of date? Add-ons change. Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we'll fix it.</p>
+        <p class="note">Something here out of date? Add-ons change. Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we'll note it.</p>
       </section>
 
       <section class="block" id="next" aria-labelledby="next-title">
@@ -230,10 +231,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-api-testing-firefox" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -276,7 +280,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       
     </div>

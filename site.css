@@ -365,6 +365,9 @@ h1 .badge { padding: 0.02em 0.34em 0.06em; font-size: 0.82em; font-weight: 650; 
 .block li + li { margin-top: 8px; }
 .fig { max-width: 400px; margin-top: 28px; }
 .fig figcaption { margin-top: 12px; color: var(--text-secondary); font-size: var(--fs-small); }
+.film { max-width: 960px; margin: clamp(48px, 6vw, 88px) 0 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--hairline); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.film figcaption { margin-top: 12px; color: var(--text-secondary); font-size: var(--fs-small); }
 .shot { overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
 .shot img { width: 100%; }
 .flag-list { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }

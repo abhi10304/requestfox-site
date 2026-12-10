@@ -121,7 +121,7 @@
     "url": "https://requestfox.accessisight.com/"
   },
   "datePublished": "2026-11-17",
-  "dateModified": "2026-12-06"
+  "dateModified": "2026-12-09"
 }</script>
 </head>
 <body>
@@ -147,7 +147,7 @@
         <nav class="crumbs" aria-label="ब्रेडक्रंब"><ol><li><a href="./">होम</a></li><li><a href="../guides.html">गाइड</a></li><li><span aria-current="page">API response का mock बनाएँ</span></li></ol></nav>
         <h1 id="title">बिना बैकएंड के API response का mock कैसे बनाएँ</h1>
         <p class="answer">RequestFox एक ब्राउज़र एक्सटेंशन है जो बिना बैकएंड के API response का mock बना सकता है: रिकॉर्ड की गई कोई कॉल खोलें और उसके कार्ड पर “Mock” दबाएँ, चाहें तो स्टेटस या body बदलें, फिर “Mock बनाएँ” दबाएँ और पेज रीलोड करें। इसके बाद पेज को fetch और XMLHttpRequest से की गई कॉल पर सर्वर के response की जगह आपका response मिलता है, और कॉल पर “Mock” का लेबल लगता है। Chrome DevTools के local overrides और Mock Service Worker दो और तरीके हैं, जिनकी तुलना नीचे है।</p>
-        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · RequestFox 2.6.0 के लिए, <time datetime="2026-12-07">7 दिसंबर 2026</time> को जाँचा गया।</p>
+        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · RequestFox 2.7.0 के लिए, <time datetime="2026-12-09">9 दिसंबर 2026</time> को जाँचा गया।</p>
       </div>
       <figure class="fig">
         <div class="shot">
@@ -220,7 +220,10 @@
           <li><strong>Mock</strong>: वह response लौटाता है जो आप लिखते हैं।</li>
           <li><strong>ब्रेकपॉइंट (request)</strong> या <strong>ब्रेकपॉइंट (response)</strong>: कॉल को रोकता है ताकि आगे बढ़ने से पहले आप उसे बदल सकें।</li>
           <li><strong>साइकल</strong>: हर कॉल पर अलग जवाब देता है।</li>
+          <li><strong>Response बदलें</strong>: असली call जाती है और पेज को उसका response मिलता है, जिसमें आपका ढूँढा हुआ हिस्सा बदला होता है। बिना script के, हर ब्राउज़र में।</li>
+          <li><strong>कभी जवाब नहीं देता</strong>: call को रोककर रखता है, जैसे सर्वर ने कभी जवाब ही न दिया हो।</li>
         </ul>
+        <p>कोई नियम request के किसी header का इंतज़ार कर सकता है: “<span class="ui">केवल तब जब request में यह header हो</span>”।</p>
         <p>जिन कॉल को आपने जानबूझकर तोड़ा, उन पर “सिम्युलेटेड” का लेबल लगता है।</p>
         <figure class="fig">
           <div class="shot">
@@ -232,7 +235,7 @@
 
       <section class="block" id="done" aria-labelledby="done-title">
         <h2 id="done-title">काम पूरा होने पर</h2>
-        <p>कॉल के कार्ड पर “Mock हुआ” लिखा होता है: response बदलने, उसे बिना रिकॉर्डिंग के चालू रखने, बंद करने या mock हटाने के लिए इसे दबाएँ। “रोकें” के बाद उस पर “Mock रुका हुआ” लिखा होता है: mock अगली रिकॉर्डिंग का इंतज़ार करता है। जब तक कोई नियम चालू है, रिकॉर्डिंग बार पर “Mock चालू (n)” लिखा होता है; सारे नियम देखने के लिए इसे दबाएँ। Mock तभी जवाब देता है जब RequestFox टैब रिकॉर्ड कर रहा हो, जब तक आप उसे बिना रिकॉर्डिंग के चालू न रखें, और सिर्फ़ उन कॉल का जो पेज fetch या XMLHttpRequest से करता है (वर्कर की कॉल, इमेज या स्क्रिप्ट का नहीं)।</p>
+        <p>कॉल के कार्ड पर “Mock हुआ” लिखा होता है: response बदलने, उसे बिना रिकॉर्डिंग के चालू रखने, बंद करने या mock हटाने के लिए इसे दबाएँ। “रोकें” के बाद उस पर “Mock रुका हुआ” लिखा होता है: mock अगली रिकॉर्डिंग का इंतज़ार करता है। जब तक कोई नियम चालू है, रिकॉर्डिंग बार पर “Mock चालू (n)” लिखा होता है; सारे नियम देखने के लिए इसे दबाएँ। Mock तभी जवाब देता है जब RequestFox टैब रिकॉर्ड कर रहा हो, जब तक आप उसे बिना रिकॉर्डिंग के चालू न रखें, और सिर्फ़ उन कॉल का जो पेज fetch या XMLHttpRequest से करता है (वर्कर की कॉल का नहीं)। स्क्रिप्ट, स्टाइलशीट, इमेज या फ़ॉन्ट के लिए <a href="../guide-override-page-script-stylesheet.html">इस फ़ाइल का mock बनाएँ</a> इस्तेमाल करें।</p>
       </section>
 
       <section class="block" id="other-ways" aria-labelledby="other-ways-title">
@@ -244,7 +247,7 @@
             <tbody>
               <tr><th scope="row">कहाँ रहता है</th><td data-col="DevTools local overrides">Chrome DevTools में; बदलाव आपके चुने हुए फ़ोल्डर में फ़ाइलों के रूप में सेव होते हैं [1]</td><td data-col="Mock Service Worker">आपके अपने प्रोजेक्ट के कोड में एक लाइब्रेरी [2]</td><td data-col="RequestFox का mock नियम">एक्सटेंशन में, आपके पेज के बगल में</td></tr>
               <tr><th scope="row">ऐप का कोड चाहिए</th><td data-col="DevTools local overrides">नहीं; यह उन रिसोर्स का भी mock बना सकता है जिन तक आपकी पहुँच नहीं है [1]</td><td data-col="Mock Service Worker">हाँ</td><td data-col="RequestFox का mock नियम">नहीं</td></tr>
-              <tr><th scope="row">क्या बदलता है</th><td data-col="DevTools local overrides">किसी response का कंटेंट और header, XHR और fetch response समेत [1]</td><td data-col="Mock Service Worker">आपका ऐप जो request करता है: उन्हें बीच में पकड़ता है, देखता है और बदलता है [2]</td><td data-col="RequestFox का mock नियम">रिकॉर्ड की गई कॉल का स्टेटस, header और body; या कॉल को फ़ेल, धीमा या रोककर रखता है</td></tr>
+              <tr><th scope="row">क्या बदलता है</th><td data-col="DevTools local overrides">किसी response का कंटेंट और header, XHR और fetch response समेत [1]</td><td data-col="Mock Service Worker">आपका ऐप जो request करता है: उन्हें बीच में पकड़ता है, देखता है और बदलता है [2]</td><td data-col="RequestFox का mock नियम">रिकॉर्ड की गई कॉल का स्टेटस, header और body; या कॉल को फ़ेल, धीमा या रोककर रखता है; “इस फ़ाइल का mock बनाएँ” पेज की स्क्रिप्ट, स्टाइलशीट, इमेज या फ़ॉन्ट को बदल देता है</td></tr>
               <tr><th scope="row">जानने लायक</th><td data-col="DevTools local overrides">Overrides चालू रहने तक ब्राउज़र कैश बंद रहता है [1]</td><td data-col="Mock Service Worker">ब्राउज़र में यह Service Worker API इस्तेमाल करता है; Node.js में अलग तरह से काम करता है [2]</td><td data-col="RequestFox का mock नियम">पेज की fetch और XMLHttpRequest कॉल बदलता है, और उन पर “Mock” या “सिम्युलेटेड” का लेबल लगाता है</td></tr>
             </tbody>
           </table>
@@ -285,13 +288,14 @@
           <li>Postman Docs, “Mock APIs and their dependencies in Postman”। <time datetime="2026-12-06">6 दिसंबर 2026</time> को जाँचा गया। <a href="https://learning.postman.com/docs/design-apis/mock-apis/overview/" rel="noopener noreferrer">learning.postman.com</a></li>
           <li>Postman Docs, “Create a Postman mock server from a mock or a collection”। <time datetime="2026-12-06">6 दिसंबर 2026</time> को जाँचा गया। <a href="https://learning.postman.com/docs/design-apis/mock-apis/set-up-mock-servers/" rel="noopener noreferrer">learning.postman.com</a></li>
         </ol>
-        <p class="note">यहाँ कुछ पुराना हो गया है? <a href="../privacy.html#contact">प्राइवेसी पॉलिसी</a> में दिए पते पर हमें बताएँ, हम ठीक कर देंगे।</p>
+        <p class="note">यहाँ कुछ पुराना हो गया है? <a href="../privacy.html#contact">प्राइवेसी पॉलिसी</a> में दिए पते पर हमें बताएँ, हम इसे नोट कर लेंगे।</p>
       </section>
 
       <section class="block" id="next" aria-labelledby="next-title">
         <h2 id="next-title">आगे</h2>
         <ul class="cards">
           <li><a href="guide-replay-edit-request.html">किसी request को फिर से भेजें और बदलें</a><p>रिकॉर्ड की गई कॉल दोबारा भेजें, बदलकर या वैसी ही।</p></li>
+          <li><a href="../guide-override-page-script-stylesheet.html">पेज की स्क्रिप्ट या स्टाइलशीट बदलें</a><p>पेज जो JavaScript या CSS फ़ाइल लोड करता है, उसे अपने वर्शन से बदलें।</p></li>
           <li><a href="../use-frontend-developers.html">फ़्रंटएंड डेवलपर्स के लिए</a><p>बैकएंड के बिना लोडिंग, खाली और एरर स्टेट।</p></li>
         </ul>
         <p><a href="../guides.html">गाइड</a></p>
@@ -311,10 +315,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-hi" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-hi" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-hi" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -357,7 +364,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../guide-mock-api-response.html" hreflang="en" lang="en">English</a> · <a href="../es/guide-mock-api-response.html" hreflang="es" lang="es">Español</a> · <a href="guide-mock-api-response.html" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a> · <a href="../zh-cn/guide-mock-api-response.html" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/guide-mock-api-response.html" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/guide-mock-api-response.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/guide-mock-api-response.html" hreflang="fr" lang="fr">Français</a> · <a href="../ru/guide-mock-api-response.html" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/guide-mock-api-response.html" hreflang="ja" lang="ja">日本語</a> · <a href="../de/guide-mock-api-response.html" hreflang="de" lang="de">Deutsch</a> · <a href="../ko/guide-mock-api-response.html" hreflang="ko" lang="ko">한국어</a> · <a href="../id/guide-mock-api-response.html" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/guide-mock-api-response.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/guide-mock-api-response.html" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

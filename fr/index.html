@@ -62,8 +62,8 @@
   "url": "https://requestfox.accessisight.com/",
   "image": "https://requestfox.accessisight.com/img/og-index.jpg",
   "screenshot": "https://requestfox.accessisight.com/img/recording-light.webp",
-  "softwareVersion": "2.6.0",
-  "dateModified": "2026-12-07",
+  "softwareVersion": "2.7.0",
+  "dateModified": "2026-12-09",
   "isAccessibleForFree": true,
   "inLanguage": ["en", "ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "pt-BR", "ru", "tr", "zh-CN"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -78,6 +78,7 @@
     "Detects API contract drift when a response's JSON shape changes, and checks calls against a linked OpenAPI spec or GraphQL schema",
     "Per-endpoint checks on status, latency, fields, headers, a JSON Schema or XPath",
     "Replay and edit-and-replay any recorded request",
+    "Swaps a script or stylesheet a page loads for your own version, signs, hashes and encodes values in any field without a script (also in Firefox), jumps to anything with Ctrl+K, and saves a report with a screen video",
     "Mock responses, or make a call fail, slow down or pause for editing; rule sets and mock sets that stay on, request or response rewriting with a script, and slowing the whole tab (Chrome and Edge)",
     "Compose requests with environments, {{variables}}, auth helpers including OAuth 2.0 (with device code), OAuth 1.0a, JWT Bearer signing and AWS Signature v4, saved collections, a cookie jar, and several requests open at once",
     "Saved response examples and notes on requests, collections and folders",
@@ -85,7 +86,7 @@
     "Tests MCP servers, reads calls to language-model APIs, and can be driven by a local AI agent over MCP with every send waiting for a click; RequestFox itself runs without any AI model",
     "Advice on caching and compression, and a check that a response stays the same as last time",
     "Imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, OpenAPI 3 and Swagger 2 specs, WSDL, HAR files and cURL commands",
-    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 15 languages",
+    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 20 languages",
     "Generates Playwright and Cypress tests and k6, JMeter, Gatling and Locust load tests from recorded traffic",
     "Hides Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs by default",
     "Runs entirely in the browser: no account, no server, no analytics"
@@ -179,7 +180,7 @@
         <ul>
           <li>Il voit ce qu’envoie un onglet du navigateur. Les applications mobiles et de bureau demandent un outil proxy comme <a href="../compare-proxy-tools.html">HTTP Toolkit, Proxyman ou Charles</a>.</li>
           <li>Pas d’espace d’équipe ni de synchronisation cloud, par choix. Partagez votre travail en fichiers : collections, sessions, HAR et rapports.</li>
-          <li>Les scripts ne tournent que dans Chrome et Edge : Firefox ne laisse pas les extensions exécuter du code tapé à l’exécution.</li>
+          <li>Les scripts ne tournent que dans Chrome et Edge : Firefox ne laisse pas les extensions exécuter du code tapé à l’exécution. Dans Firefox, les <a href="../guide-sign-encode-values-in-requests.html">fonctions de valeur</a> font les tâches courantes.</li>
           <li>Pas de client gRPC ou MQTT natif (gRPC-Web et Connect seulement).</li>
         </ul>
         <p><a href="../compare.html">Toutes les comparaisons, avec leurs sources</a></p>
@@ -237,6 +238,7 @@
           <h3 id="r2">Changez ce que le serveur renvoie</h3>
           <p>Ouvrez un appel et appuyez sur « Simuler » : son vrai statut et son vrai corps sont là, prêts à changer. Appuyez encore sur « Simuler », rechargez la page, et la page reçoit votre réponse. Une règle peut aussi faire échouer un appel, le ralentir ou le mettre en pause, sans toucher au backend. Les jeux de règles et les jeux de simulations peuvent rester actifs sans enregistrement, jusqu’à ce que vous les désactiviez.</p>
           <p>Dans Chrome et Edge, vous pouvez aussi ralentir tout l’onglet, ou réécrire une requête ou une réponse avec un script. Les appels que vous avez modifiés portent une étiquette <span class="badge info" data-ui>Simulée</span> ou <span class="badge info" data-ui>Panne injectée</span>, pour que personne ne les prenne pour de vrais bugs.</p>
+          <p>Avec « Afficher les fichiers de la page » activé, un script ou une feuille de style peut aussi être remplacé par votre propre version. <a href="../guide-override-page-script-stylesheet.html">Comment remplacer le script ou la feuille de style d’une page</a></p>
           <p><a href="guide-mock-api-response.html">Comment simuler une réponse d’API</a></p>
         </div>
         <figure class="plate"><picture><source srcset="../img/fr/mock-dark.webp 1x, ../img/fr/mock-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="../img/fr/mock-light.webp" srcset="../img/fr/mock-light.webp 1x, ../img/fr/mock-light@2x.webp 2x" width="380" height="570" loading="lazy" alt="La boîte de dialogue Simuler d’un appel enregistré : son statut et son corps à modifier, et le bouton Simuler" /></picture></figure>
@@ -279,6 +281,10 @@
           </div>
         </div>
       </article>
+      <figure class="film">
+        <video controls preload="none" muted playsinline poster="../img/requestfox-mock-poster.webp" width="960" height="540" aria-describedby="film-text"><source src="../img/requestfox-mock.mp4" type="video/mp4" /></video>
+        <figcaption id="film-text">20 secondes, sans le son : on modifie la réponse d’un appel en échec, on recharge la page, et la page reçoit votre réponse.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -297,7 +303,7 @@
   <section class="sect numbers" id="facts" aria-labelledby="facts-title">
     <div class="wrap">
       <h2 id="facts-title" class="sr">Faits</h2>
-      <p class="figures">Il lit les collections de <b>5&nbsp;autres applications d’API</b>, écrit du code dans <b>15&nbsp;langages</b>, transforme un enregistrement en tests pour <b>6&nbsp;outils</b> et parle <b>14&nbsp;langues</b>. Il ne coûte <b>rien</b>.</p>
+      <p class="figures">Il lit les collections de <b>5&nbsp;autres applications d’API</b>, écrit du code dans <b>20&nbsp;langages</b>, transforme un enregistrement en tests pour <b>6&nbsp;outils</b> et parle <b>14&nbsp;langues</b>. Il ne coûte <b>rien</b>.</p>
       <dl class="spec">
         <div><dt>Fonctionne dans</dt><dd>Google Chrome et Microsoft Edge (panneau latéral), Mozilla Firefox (barre latérale)</dd></div>
         <div><dt>Prix</dt><dd>Gratuit, sans offre payante</dd></div>
@@ -305,8 +311,8 @@
         <div><dt>Où vivent vos données</dt><dd>Dans votre navigateur. Il n’y a ni serveur RequestFox ni mesure d’audience.</dd></div>
         <div><dt>Secrets</dt><dd>En-têtes Authorization, cookies, mots de passe, champs de carte et d’OTP, jetons Bearer et JWT, masqués par défaut</dd></div>
         <div><dt>Langues de l’interface</dt><dd>14</dd></div>
-        <div><dt>Version</dt><dd>2.6.0, <a href="../changelog.html">ce qui a changé</a></dd></div>
-        <div><dt>Licence</dt><dd>Gratuit à utiliser, mais pas open source : le copier n’est pas autorisé (<a href="../licence.html">la licence</a>). Le code est lisible dans l’extension : vous pouvez le vérifier vous-même.</dd></div>
+        <div><dt>Version</dt><dd>2.7.0, <a href="../changelog.html">ce qui a changé</a></dd></div>
+        <div><dt>Licence</dt><dd>Gratuit à utiliser, mais pas open source : le copier n’est pas autorisé (<a href="licence.html">la licence</a>). Le code est lisible dans l’extension : vous pouvez le vérifier vous-même.</dd></div>
         <div><dt>Fait par</dt><dd>AccessiSight</dd></div>
       </dl>
     </div>
@@ -320,6 +326,7 @@
       <div class="qa-open"><h3>RequestFox utilise-t-il l’IA ?</h3><div class="a"><p>Non. RequestFox n’exécute aucun modèle d’IA. Il peut tester les outils d’IA que vous construisez : des serveurs MCP, et les appels qu’une page fait à une API de modèle de langage. Avec le contrôle MCP activé, désactivé par défaut, un agent d’IA sur votre propre ordinateur peut le piloter, et chaque envoi attend votre clic.</p></div></div>
       <div class="qa-open"><h3>Existe-t-il une alternative gratuite à Postman qui fonctionne dans le navigateur ?</h3><div class="a"><p>RequestFox est une extension de navigateur gratuite avec « Composer » : environnements, {{variables}}, aides d’authentification dont OAuth 2.0, et collections enregistrées. Il importe les collections de Postman, Insomnia, Bruno, Hoppscotch et Thunder Client, et exporte vers Postman, Bruno, Insomnia et Hoppscotch. Contrairement à un client autonome, il enregistre aussi les appels que fait votre application web. Il n’a ni espace de travail cloud ni synchronisation d’équipe.</p></div></div>
       <div class="qa-open"><h3>En quoi RequestFox diffère-t-il du panneau Réseau des DevTools ?</h3><div class="a"><p>Les DevTools montrent chaque requête et vous laissent juger. RequestFox signale les appels en échec, lents, en double et relancés au moment où ils se produisent, relie chacun au clic qui l’a causé, vérifie vos règles par endpoint et garde vos sessions dans l’Historique pour que vous compariez l’exécution d’aujourd’hui à celle d’hier. Les DevTools sont meilleurs pour une vue brute et en direct de tout ce que charge une page.</p></div></div>
+      <div class="qa-open"><h3>Pourquoi le navigateur affiche-t-il un avertissement quand j’installe RequestFox ou que je clique sur Démarrer l’enregistrement ?</h3><div class="a"><p>À l’installation, Chrome et Edge disent que RequestFox peut « lire votre historique de navigation », et Firefox « accéder aux onglets du navigateur ». C’est une seule autorisation, <code>tabs</code> : RequestFox lit l’adresse et le titre des onglets que vous enregistrez et de l’onglet au premier plan, pour nommer un enregistrement et montrer de quelle page venait un appel. Il ne garde aucune liste des pages que vous visitez. Chaque autre autorisation a une seule mission, comme <code>storage</code>, qui garde vos réglages sur votre appareil. Au premier clic sur Démarrer l’enregistrement, le navigateur demande l’accès aux sites web ; vous pouvez le retirer dans les réglages des extensions du navigateur. Rien de ce qu’il lit ne quitte votre appareil. Toutes les autorisations sont listées dans la <a href="../privacy.html#permissions">politique de confidentialité</a>.</p></div></div>
       <p class="more"><a href="../faq.html">Plus de questions et réponses</a></p>
     </div>
   </section>
@@ -343,10 +350,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-fr" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-fr" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-fr" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -389,7 +399,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../" hreflang="en" lang="en">English</a> · <a href="../es/" hreflang="es" lang="es">Español</a> · <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="./" hreflang="fr" lang="fr" aria-current="true">Français</a> · <a href="../ru/" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../ko/" hreflang="ko" lang="ko">한국어</a> · <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

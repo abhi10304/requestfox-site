@@ -77,8 +77,8 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">Command line</span></li></ol></nav>
       <h1 id="title">The RequestFox command line</h1>
-      <p class="answer"><code>requestfox-ci.mjs</code> is RequestFox's command line: one file with no dependencies, for Node 18 or newer, that you download from the panel. Run <code>node requestfox-ci.mjs &lt;command&gt;</code> in a terminal or a CI job. It exits 0 when everything passed, 1 when a check or finding failed, and 2 when the command could not run.</p>
-      <p class="byline">For RequestFox 2.6.0, checked <time datetime="2026-12-07">7 December 2026</time>.</p>
+      <p class="answer"><code>requestfox-ci.mjs</code> is RequestFox's command line: one file with no dependencies, for Node 18 or newer (tested on Node 22), that you download from the panel. Run <code>node requestfox-ci.mjs &lt;command&gt;</code> in a terminal or a CI job. It exits 0 when everything passed, 1 when a check or finding failed, and 2 when the command could not run.</p>
+      <p class="byline">For RequestFox 2.7.0, checked <time datetime="2026-12-09">9 December 2026</time>.</p>
     </div>
   </section>
 
@@ -106,12 +106,13 @@
         </ul>
         <p>Put the file next to your config and check that it runs:</p>
         <pre class="cmd"><code>node requestfox-ci.mjs --version</code></pre>
-        <p>It prints <code>requestfox-ci 2.6.0</code>.</p>
+        <p>It prints <code>requestfox-ci 2.7.0</code>.</p>
+        <p>You may keep unchanged copies of this file in your own projects, repositories and CI systems: <a href="licence.html">the licence</a> says so.</p>
       </section>
 
       <section class="block" id="commands" aria-labelledby="commands-title">
         <h2 id="commands-title">Commands</h2>
-        <p>Twelve commands. Each line shows the flags it needs; <code>node requestfox-ci.mjs &lt;command&gt; --help</code> prints all of its flags.</p>
+        <p>Thirteen commands. Each line shows the flags it needs; <code>node requestfox-ci.mjs &lt;command&gt; --help</code> prints all of its flags.</p>
         <div class="table-wrap" role="region" aria-labelledby="commands-title" tabindex="0">
           <table class="cmp">
             <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
@@ -123,7 +124,8 @@
               <tr><th scope="row"><code>merge-results --file &lt;file&gt; --file &lt;file&gt;</code></th><td>Combines <code>loadtest --json</code> files written on several machines into one result.</td></tr>
               <tr><th scope="row"><code>conform --spec &lt;file&gt; --session &lt;file&gt;</code></th><td>Checks a recorded session or HAR against an OpenAPI spec, or against a GraphQL schema with <code>--graphql-schema</code>. Exit 1 on a mismatch or a call that is not in the spec. <a href="guide-openapi-contract-check.html">How</a>.</td></tr>
               <tr><th scope="row"><code>probe --spec &lt;file&gt; --base &lt;address&gt;</code></th><td>Makes tests from an OpenAPI spec and sends them: each case breaks one rule, and your API must refuse it with a 4xx. Careful by default: this computer only, GET, HEAD, OPTIONS and QUERY only, 5 requests a second and at most 200 cases, unless you allow more.</td></tr>
-              <tr><th scope="row"><code>mock --spec &lt;file&gt;</code></th><td>A local mock server on 127.0.0.1, from a spec, from a recorded session (<code>--session</code>) or from a workspace's saved examples (<code>--workspace</code>). <code>--dynamic</code> varies the responses; <code>--seed 42</code> repeats them.</td></tr>
+              <tr><th scope="row"><code>mock --spec &lt;file&gt;</code></th><td>A local mock server on 127.0.0.1, from a spec, from a recorded session (<code>--session</code>), from a workspace's saved examples (<code>--workspace</code>) or from a mock-set file exported from the panel (<code>--mock-set</code>: each Mock or Fail rule that is on answers its path). <code>--dynamic</code> varies the responses; <code>--seed 42</code> repeats them.</td></tr>
+              <tr><th scope="row"><code>lint &lt;spec file&gt;</code></th><td>Lists what is wrong in an OpenAPI spec file itself: a <code>$ref</code> that points to nothing, a path parameter nobody declares, an operationId used twice, an example that breaks its schema, and an operation with no 2xx or default response (a warning). Exit 1 on an error; <code>--strict</code> fails on a warning too.</td></tr>
               <tr><th scope="row"><code>docs --workspace &lt;folder&gt; --out docs.html</code></th><td>Your saved collections as one HTML page of API docs, with no request sent. Passwords, tokens and keys become <code>{{variables}}</code>.</td></tr>
               <tr><th scope="row"><code>device-login --device-url &lt;address&gt; --token-url &lt;address&gt; --client-id &lt;id&gt;</code></th><td>OAuth 2.0 device code sign-in: shows the page and the code, waits for you to approve, and prints the access token.</td></tr>
               <tr><th scope="row"><code>explain &lt;code&gt;</code></th><td>What a finding code such as RF-SLOW means, why it is flagged and what to do. With no code it lists them all.</td></tr>
@@ -205,7 +207,7 @@
               <tr><th scope="row"><code>method</code>, <code>path</code></th><td><code>"GET"</code> and <code>"/users/42"</code>, added to baseUrl (a full address works too).</td></tr>
               <tr><th scope="row"><code>headers</code></th><td><code>{ "Name": "value" }</code></td></tr>
               <tr><th scope="row"><code>body</code></th><td>The body: text, or a JSON value.</td></tr>
-              <tr><th scope="row"><code>auth</code></th><td>The sign-in an exported suite carries, like <code>{ "type": "bearer", ... }</code>.</td></tr>
+              <tr><th scope="row"><code>auth</code></th><td>The sign-in an exported suite carries, like <code>{ "type": "bearer", ... }</code>. Types: bearer, basic, apiKey, awsSigV4, hmac, oauth1, jwt, wsse, hawk (<code>authId</code>, <code>authKey</code>, <code>hawkAlgorithm</code>, <code>ext</code>, <code>payloadHash</code>), edgegrid (<code>clientToken</code>, <code>clientSecret</code>, <code>accessToken</code>) and asap (<code>issuer</code>, <code>audience</code>, <code>kid</code>, <code>asapKey</code>). Value helpers work in a config; <code>{{$prompt("Label")}}</code> reads <code>--var "Label=value"</code>.</td></tr>
               <tr><th scope="row"><code>extract</code></th><td>Values to save from the response, used as <code>{{name}}</code> by later steps.</td></tr>
               <tr><th scope="row"><code>pathVariables</code></th><td>Values for the <code>:name</code> parts of the path.</td></tr>
               <tr><th scope="row"><code>preRequestScript</code>, <code>postResponseScript</code></th><td>Scripts; they need <code>--allow-scripts</code>.</td></tr>
@@ -303,10 +305,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=cli" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=cli" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=cli" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -349,7 +354,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       
     </div>

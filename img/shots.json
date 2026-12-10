@@ -1,5 +1,5 @@
 {
-  "panel": "e67de8beaddfea6c52cd6543f2ebf568e4756ac1f27f88dc024637a05a98898f",
+  "panel": "672c14c3e91ba63dd6ce9ccc0f0befeb92371cd81c8dfef3016be91b0aa11da2",
   "sources": [
     "extension/sidepanel.html",
     "extension/sidepanel.css",
@@ -21,6 +21,9 @@
     "copycode",
     "ws-client",
     "folder-linked",
-    "mock"
+    "mock",
+    "palette-typed",
+    "page-file-mock-dialog",
+    "value-helper-list"
   ]
 }

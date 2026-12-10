@@ -62,8 +62,8 @@
   "url": "https://requestfox.accessisight.com/",
   "image": "https://requestfox.accessisight.com/img/og-index.jpg",
   "screenshot": "https://requestfox.accessisight.com/img/recording-light.webp",
-  "softwareVersion": "2.6.0",
-  "dateModified": "2026-12-07",
+  "softwareVersion": "2.7.0",
+  "dateModified": "2026-12-09",
   "isAccessibleForFree": true,
   "inLanguage": ["en", "ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "pt-BR", "ru", "tr", "zh-CN"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -78,6 +78,7 @@
     "Detects API contract drift when a response's JSON shape changes, and checks calls against a linked OpenAPI spec or GraphQL schema",
     "Per-endpoint checks on status, latency, fields, headers, a JSON Schema or XPath",
     "Replay and edit-and-replay any recorded request",
+    "Swaps a script or stylesheet a page loads for your own version, signs, hashes and encodes values in any field without a script (also in Firefox), jumps to anything with Ctrl+K, and saves a report with a screen video",
     "Mock responses, or make a call fail, slow down or pause for editing; rule sets and mock sets that stay on, request or response rewriting with a script, and slowing the whole tab (Chrome and Edge)",
     "Compose requests with environments, {{variables}}, auth helpers including OAuth 2.0 (with device code), OAuth 1.0a, JWT Bearer signing and AWS Signature v4, saved collections, a cookie jar, and several requests open at once",
     "Saved response examples and notes on requests, collections and folders",
@@ -85,7 +86,7 @@
     "Tests MCP servers, reads calls to language-model APIs, and can be driven by a local AI agent over MCP with every send waiting for a click; RequestFox itself runs without any AI model",
     "Advice on caching and compression, and a check that a response stays the same as last time",
     "Imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, OpenAPI 3 and Swagger 2 specs, WSDL, HAR files and cURL commands",
-    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 15 languages",
+    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 20 languages",
     "Generates Playwright and Cypress tests and k6, JMeter, Gatling and Locust load tests from recorded traffic",
     "Hides Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs by default",
     "Runs entirely in the browser: no account, no server, no analytics"
@@ -179,7 +180,7 @@
         <ul>
           <li>Bir tarayıcı sekmesinin gönderdiğini görür. Mobil ve masaüstü uygulamalar için <a href="../compare-proxy-tools.html">HTTP Toolkit, Proxyman ya da Charles</a> gibi bir proxy aracı gerekir.</li>
           <li>Ekip çalışma alanı ya da bulut eşitlemesi yok, bilerek. Çalışmanızı dosya olarak paylaşın: koleksiyonlar, oturumlar, HAR ve raporlar.</li>
-          <li>Betikler yalnızca Chrome ve Edge’de çalışır: Firefox, uzantıların çalışma anında yazılan kodu çalıştırmasına izin vermez.</li>
+          <li>Betikler yalnızca Chrome ve Edge’de çalışır: Firefox, uzantıların çalışma anında yazılan kodu çalıştırmasına izin vermez. Firefox’ta yaygın işleri <a href="../guide-sign-encode-values-in-requests.html">değer yardımcıları</a> görür.</li>
           <li>Yerel gRPC ya da MQTT istemcisi yok (yalnızca gRPC-Web ve Connect).</li>
         </ul>
         <p><a href="../compare.html">Tüm karşılaştırmalar, kaynaklarıyla</a></p>
@@ -237,6 +238,7 @@
           <h3 id="r2">Sunucunun döndürdüğünü değiştirin</h3>
           <p>Bir çağrıyı açın ve “Sahte yanıt” düğmesine basın: gerçek durum kodu ve gövdesi değiştirilmeye hazırdır. “Sahte yanıt ekle” düğmesine basın, sayfayı yeniden yükleyin; sayfa sizin yanıtınızı alır. Bir kural ayrıca bir çağrıyı arka uca dokunmadan başarısız yapabilir, yavaşlatabilir ya da duraklatabilir. Kural setleri ve sahte yanıt setleri, siz kapatana kadar hiçbir kayıt yokken de açık kalabilir.</p>
           <p>Chrome ve Edge’de ayrıca tüm sekmeyi yavaşlatabilir ya da bir isteği veya yanıtı bir betikle yeniden yazabilirsiniz. Değiştirdiğiniz çağrılar <span class="badge info" data-ui>Sahte</span> ya da <span class="badge info" data-ui>Simüle</span> etiketi taşır; böylece kimse onları gerçek hata sanmaz.</p>
+          <p>“Sayfa dosyalarını göster” açıkken bir betik ya da stil dosyası da kendi sürümünüzle değiştirilebilir. <a href="../guide-override-page-script-stylesheet.html">Bir sayfanın betiğini veya stil dosyasını değiştirme</a></p>
           <p><a href="guide-mock-api-response.html">Bir API yanıtı için sahte yanıt verme</a></p>
         </div>
         <figure class="plate"><picture><source srcset="../img/tr/mock-dark.webp 1x, ../img/tr/mock-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="../img/tr/mock-light.webp" srcset="../img/tr/mock-light.webp 1x, ../img/tr/mock-light@2x.webp 2x" width="380" height="570" loading="lazy" alt="Kaydedilmiş bir çağrıda Sahte yanıt penceresi: değiştirilecek durumu ve gövdesi, ve Sahte yanıt ekle düğmesi" /></picture></figure>
@@ -279,6 +281,10 @@
           </div>
         </div>
       </article>
+      <figure class="film">
+        <video controls preload="none" muted playsinline poster="../img/requestfox-mock-poster.webp" width="960" height="540" aria-describedby="film-text"><source src="../img/requestfox-mock.mp4" type="video/mp4" /></video>
+        <figcaption id="film-text">20 saniye, sessiz: başarısız bir çağrının yanıtı değiştirilir, sayfa yeniden yüklenir ve sayfa sizin yanıtınızı alır.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -297,7 +303,7 @@
   <section class="sect numbers" id="facts" aria-labelledby="facts-title">
     <div class="wrap">
       <h2 id="facts-title" class="sr">Bilgiler</h2>
-      <p class="figures"><b>5&nbsp;başka API uygulamasından</b> koleksiyon okur, <b>15&nbsp;dilde</b> kod yazar, bir kaydı <b>6&nbsp;araç</b> için teste dönüştürür ve <b>14&nbsp;dil</b> konuşur. Ücreti <b>yok</b>.</p>
+      <p class="figures"><b>5&nbsp;başka API uygulamasından</b> koleksiyon okur, <b>20&nbsp;dilde</b> kod yazar, bir kaydı <b>6&nbsp;araç</b> için teste dönüştürür ve <b>14&nbsp;dil</b> konuşur. Ücreti <b>yok</b>.</p>
       <dl class="spec">
         <div><dt>Çalıştığı yer</dt><dd>Google Chrome ve Microsoft Edge (yan panel), Mozilla Firefox (kenar çubuğu)</dd></div>
         <div><dt>Fiyat</dt><dd>Ücretsiz, ücretli plan yok</dd></div>
@@ -305,8 +311,8 @@
         <div><dt>Verileriniz nerede durur</dt><dd>Tarayıcınızda. RequestFox sunucusu ve analiz yoktur.</dd></div>
         <div><dt>Gizli bilgiler</dt><dd>Authorization başlıkları, çerezler, parolalar, kart ve OTP alanları, Bearer token’lar ve JWT’ler varsayılan olarak gizlenir</dd></div>
         <div><dt>Arayüz dilleri</dt><dd>14</dd></div>
-        <div><dt>Sürüm</dt><dd>2.6.0, <a href="../changelog.html">neler değişti</a></dd></div>
-        <div><dt>Lisans</dt><dd>Kullanması ücretsiz, ancak açık kaynak değil: kopyalamaya izin verilmez (<a href="../licence.html">lisans</a>). Kod eklentinin içinde okunabilir halde durur, kendiniz kontrol edebilirsiniz.</dd></div>
+        <div><dt>Sürüm</dt><dd>2.7.0, <a href="../changelog.html">neler değişti</a></dd></div>
+        <div><dt>Lisans</dt><dd>Kullanması ücretsiz, ancak açık kaynak değil: kopyalamaya izin verilmez (<a href="licence.html">lisans</a>). Kod eklentinin içinde okunabilir halde durur, kendiniz kontrol edebilirsiniz.</dd></div>
         <div><dt>Yapan</dt><dd>AccessiSight</dd></div>
       </dl>
     </div>
@@ -320,6 +326,7 @@
       <div class="qa-open"><h3>RequestFox yapay zekâ kullanıyor mu?</h3><div class="a"><p>Hayır. RequestFox hiçbir yapay zekâ modeli çalıştırmaz. Sizin geliştirdiğiniz yapay zekâ araçlarını test edebilir: MCP sunucularını ve bir sayfanın bir dil modeli API’sine yaptığı çağrıları. Varsayılan olarak kapalı olan MCP denetimi açıkken, kendi bilgisayarınızdaki bir yapay zekâ ajanı onu yönetebilir ve her gönderim sizin tıklamanızı bekler.</p></div></div>
       <div class="qa-open"><h3>Tarayıcıda çalışan ücretsiz bir Postman alternatifi var mı?</h3><div class="a"><p>RequestFox, “Oluştur” bölümü olan ücretsiz bir tarayıcı uzantısıdır: ortamlar, {{değişkenler}}, OAuth 2.0 dahil kimlik doğrulama yardımcıları ve kayıtlı koleksiyonlar. Postman, Insomnia, Bruno, Hoppscotch ve Thunder Client koleksiyonlarını içe aktarır; Postman, Bruno, Insomnia ve Hoppscotch için dışa aktarır. Bağımsız bir istemciden farklı olarak, web uygulamanızın yaptığı çağrıları da kaydeder. Bulut çalışma alanı ya da ekip eşitlemesi yoktur.</p></div></div>
       <div class="qa-open"><h3>RequestFox, DevTools’un Ağ panelinden nasıl farklı?</h3><div class="a"><p>DevTools her isteği gösterir ve değerlendirmeyi size bırakır. RequestFox başarısız, yavaş, yinelenen ve yeniden denenen çağrıları olduğu anda işaretler, her birini ona yol açan tıklamaya bağlar, uç nokta başına kurallarınızı kontrol eder ve bugünkü çalıştırmayı dünküyle karşılaştırabilmeniz için oturumları Geçmiş’te saklar. DevTools, bir sayfanın yüklediği her şeye ham ve canlı bir bakış için daha iyidir.</p></div></div>
+      <div class="qa-open"><h3>RequestFox’u yüklerken ya da Kaydı Başlat’a basarken tarayıcı neden uyarı gösteriyor?</h3><div class="a"><p>Yükleme sırasında Chrome ve Edge, RequestFox’un “tarama geçmişinizi okuyabileceğini”, Firefox ise “tarayıcı sekmelerine erişebileceğini” söyler. Bu tek bir izindir, <code>tabs</code>: RequestFox, kaydettiğiniz sekmelerin ve öndeki sekmenin adresini ve başlığını okur; böylece bir kayda ad verir ve bir çağrının hangi sayfadan geldiğini gösterir. Gezdiğiniz sayfaların listesini tutmaz. Diğer her iznin tek bir işi vardır; örneğin <code>storage</code> ayarlarınızı cihazınızda tutar. Kaydı Başlat’a ilk bastığınızda tarayıcı web sitelerine erişim ister; bunu tarayıcının eklenti ayarlarından geri alabilirsiniz. Okuduğu hiçbir şey cihazınızdan çıkmaz. Tüm izinler <a href="../privacy.html#permissions">gizlilik politikasında</a> listelenmiştir.</p></div></div>
       <p class="more"><a href="../faq.html">Daha fazla soru ve yanıt</a></p>
     </div>
   </section>
@@ -343,10 +350,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-tr" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-tr" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-tr" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -389,7 +399,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../" hreflang="en" lang="en">English</a> · <a href="../es/" hreflang="es" lang="es">Español</a> · <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../ru/" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../ko/" hreflang="ko" lang="ko">한국어</a> · <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="./" hreflang="tr" lang="tr" aria-current="true">Türkçe</a> · <a href="../it/" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

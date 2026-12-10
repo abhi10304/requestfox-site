@@ -62,8 +62,8 @@
   "url": "https://requestfox.accessisight.com/",
   "image": "https://requestfox.accessisight.com/img/og-index.jpg",
   "screenshot": "https://requestfox.accessisight.com/img/recording-light.webp",
-  "softwareVersion": "2.6.0",
-  "dateModified": "2026-12-07",
+  "softwareVersion": "2.7.0",
+  "dateModified": "2026-12-09",
   "isAccessibleForFree": true,
   "inLanguage": ["en", "ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "pt-BR", "ru", "tr", "zh-CN"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -78,6 +78,7 @@
     "Detects API contract drift when a response's JSON shape changes, and checks calls against a linked OpenAPI spec or GraphQL schema",
     "Per-endpoint checks on status, latency, fields, headers, a JSON Schema or XPath",
     "Replay and edit-and-replay any recorded request",
+    "Swaps a script or stylesheet a page loads for your own version, signs, hashes and encodes values in any field without a script (also in Firefox), jumps to anything with Ctrl+K, and saves a report with a screen video",
     "Mock responses, or make a call fail, slow down or pause for editing; rule sets and mock sets that stay on, request or response rewriting with a script, and slowing the whole tab (Chrome and Edge)",
     "Compose requests with environments, {{variables}}, auth helpers including OAuth 2.0 (with device code), OAuth 1.0a, JWT Bearer signing and AWS Signature v4, saved collections, a cookie jar, and several requests open at once",
     "Saved response examples and notes on requests, collections and folders",
@@ -85,7 +86,7 @@
     "Tests MCP servers, reads calls to language-model APIs, and can be driven by a local AI agent over MCP with every send waiting for a click; RequestFox itself runs without any AI model",
     "Advice on caching and compression, and a check that a response stays the same as last time",
     "Imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, OpenAPI 3 and Swagger 2 specs, WSDL, HAR files and cURL commands",
-    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 15 languages",
+    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 20 languages",
     "Generates Playwright and Cypress tests and k6, JMeter, Gatling and Locust load tests from recorded traffic",
     "Hides Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs by default",
     "Runs entirely in the browser: no account, no server, no analytics"
@@ -179,7 +180,7 @@
         <ul>
           <li>यह वही देखता है जो एक ब्राउज़र टैब भेजता है। मोबाइल और डेस्कटॉप ऐप के लिए <a href="../compare-proxy-tools.html">HTTP Toolkit, Proxyman या Charles</a> जैसा प्रॉक्सी टूल चाहिए।</li>
           <li>कोई टीम वर्कस्पेस या क्लाउड सिंक नहीं, जानबूझकर। काम फ़ाइलों के रूप में शेयर करें: कलेक्शन, सेशन, HAR और रिपोर्ट।</li>
-          <li>स्क्रिप्ट सिर्फ़ Chrome और Edge में चलती हैं: Firefox एक्सटेंशन को रनटाइम पर टाइप किया गया कोड चलाने नहीं देता।</li>
+          <li>स्क्रिप्ट सिर्फ़ Chrome और Edge में चलती हैं: Firefox एक्सटेंशन को रनटाइम पर टाइप किया गया कोड चलाने नहीं देता। Firefox में <a href="../guide-sign-encode-values-in-requests.html">मान हेल्पर</a> आम काम कर देते हैं।</li>
           <li>कोई नेटिव gRPC या MQTT क्लाइंट नहीं (सिर्फ़ gRPC-Web और Connect)।</li>
         </ul>
         <p><a href="../compare.html">हर तुलना, स्रोतों के साथ</a></p>
@@ -237,6 +238,7 @@
           <h3 id="r2">सर्वर जो लौटाता है उसे बदलें</h3>
           <p>एक कॉल खोलें और “Mock” दबाएँ: उसका असली स्टेटस और body बदलने के लिए तैयार हैं। “Mock बनाएँ” दबाएँ, पेज रीलोड करें, और पेज को आपका response मिलता है। कोई नियम बैकएंड को छुए बिना किसी कॉल को फ़ेल भी कर सकता है, धीमा कर सकता है या रोक सकता है। नियम सेट और mock सेट कुछ भी रिकॉर्ड न होते हुए भी चालू रह सकते हैं, जब तक आप उन्हें बंद न करें।</p>
           <p>Chrome और Edge में आप पूरे टैब को धीमा भी कर सकते हैं, या किसी request या response को स्क्रिप्ट से दोबारा लिख सकते हैं। जिन कॉल को आपने बदला, उन पर <span class="badge info" data-ui>Mock</span> या <span class="badge info" data-ui>सिम्युलेटेड</span> लेबल रहता है, ताकि कोई उन्हें असली बग न समझे।</p>
+          <p>“पेज की फ़ाइलें दिखाएँ” चालू होने पर किसी स्क्रिप्ट या स्टाइलशीट को अपने वर्शन से भी बदला जा सकता है। <a href="../guide-override-page-script-stylesheet.html">पेज की स्क्रिप्ट या स्टाइलशीट कैसे बदलें</a></p>
           <p><a href="guide-mock-api-response.html">API response का mock कैसे बनाएँ</a></p>
         </div>
         <figure class="plate"><picture><source srcset="../img/hi/mock-dark.webp 1x, ../img/hi/mock-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="../img/hi/mock-light.webp" srcset="../img/hi/mock-light.webp 1x, ../img/hi/mock-light@2x.webp 2x" width="380" height="570" loading="lazy" alt="रिकॉर्ड की गई कॉल पर Mock डायलॉग: बदलने के लिए उसका स्टेटस और body, और Mock बनाएँ बटन" /></picture></figure>
@@ -279,6 +281,10 @@
           </div>
         </div>
       </article>
+      <figure class="film">
+        <video controls preload="none" muted playsinline poster="../img/requestfox-mock-poster.webp" width="960" height="540" aria-describedby="film-text"><source src="../img/requestfox-mock.mp4" type="video/mp4" /></video>
+        <figcaption id="film-text">20 सेकंड, बिना आवाज़ के: फ़ेल हुई कॉल का response बदला जाता है, पेज रीलोड होता है, और पेज को आपका response मिलता है।</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -297,7 +303,7 @@
   <section class="sect numbers" id="facts" aria-labelledby="facts-title">
     <div class="wrap">
       <h2 id="facts-title" class="sr">तथ्य</h2>
-      <p class="figures">यह <b>5&nbsp;दूसरे API ऐप</b> से कलेक्शन पढ़ता है, <b>15&nbsp;भाषाओं</b> में कोड लिखता है, एक रिकॉर्डिंग को <b>6&nbsp;टूल</b> के लिए टेस्ट में बदलता है, और <b>14&nbsp;भाषाएँ</b> बोलता है। इसकी कीमत <b>कुछ नहीं</b>।</p>
+      <p class="figures">यह <b>5&nbsp;दूसरे API ऐप</b> से कलेक्शन पढ़ता है, <b>20&nbsp;भाषाओं</b> में कोड लिखता है, एक रिकॉर्डिंग को <b>6&nbsp;टूल</b> के लिए टेस्ट में बदलता है, और <b>14&nbsp;भाषाएँ</b> बोलता है। इसकी कीमत <b>कुछ नहीं</b>।</p>
       <dl class="spec">
         <div><dt>कहाँ चलता है</dt><dd>Google Chrome और Microsoft Edge (साइड पैनल), Mozilla Firefox (साइडबार)</dd></div>
         <div><dt>कीमत</dt><dd>मुफ़्त, कोई पेड प्लान नहीं</dd></div>
@@ -305,8 +311,8 @@
         <div><dt>आपका डेटा कहाँ रहता है</dt><dd>आपके ब्राउज़र में। कोई RequestFox सर्वर नहीं है और कोई एनालिटिक्स नहीं।</dd></div>
         <div><dt>सीक्रेट</dt><dd>Authorization header, cookie, पासवर्ड, कार्ड और OTP फ़ील्ड, Bearer टोकन और JWT डिफ़ॉल्ट रूप से छिपाए जाते हैं</dd></div>
         <div><dt>इंटरफ़ेस की भाषाएँ</dt><dd>14</dd></div>
-        <div><dt>वर्ज़न</dt><dd>2.6.0, <a href="../changelog.html">क्या बदला</a></dd></div>
-        <div><dt>लाइसेंस</dt><dd>इस्तेमाल मुफ़्त है, लेकिन यह ओपन सोर्स नहीं है: कॉपी करने की इजाज़त नहीं है (<a href="../licence.html">लाइसेंस</a>)। कोड एक्सटेंशन के अंदर पढ़ने लायक रूप में रहता है, इसलिए आप खुद जाँच सकते हैं।</dd></div>
+        <div><dt>वर्ज़न</dt><dd>2.7.0, <a href="../changelog.html">क्या बदला</a></dd></div>
+        <div><dt>लाइसेंस</dt><dd>इस्तेमाल मुफ़्त है, लेकिन यह ओपन सोर्स नहीं है: कॉपी करने की इजाज़त नहीं है (<a href="licence.html">लाइसेंस</a>)। कोड एक्सटेंशन के अंदर पढ़ने लायक रूप में रहता है, इसलिए आप खुद जाँच सकते हैं।</dd></div>
         <div><dt>बनाने वाले</dt><dd>AccessiSight</dd></div>
       </dl>
     </div>
@@ -320,6 +326,7 @@
       <div class="qa-open"><h3>क्या RequestFox AI इस्तेमाल करता है?</h3><div class="a"><p>नहीं। RequestFox कोई AI मॉडल नहीं चलाता। यह आपके बनाए AI टूल टेस्ट कर सकता है: MCP सर्वर, और वे कॉल जो कोई पेज किसी लैंग्वेज-मॉडल API को करता है। MCP कंट्रोल चालू होने पर, जो डिफ़ॉल्ट रूप से बंद है, आपके अपने कंप्यूटर पर चलने वाला एक AI एजेंट इसे चला सकता है, और हर बार भेजने से पहले आपके क्लिक का इंतज़ार होता है।</p></div></div>
       <div class="qa-open"><h3>क्या ब्राउज़र में चलने वाला कोई मुफ़्त Postman विकल्प है?</h3><div class="a"><p>RequestFox “बनाएँ” वाला एक मुफ़्त ब्राउज़र एक्सटेंशन है: एनवायरनमेंट, {{variables}}, OAuth 2.0 समेत ऑथ हेल्पर और सेव किए गए कलेक्शन। यह Postman, Insomnia, Bruno, Hoppscotch और Thunder Client कलेक्शन इम्पोर्ट करता है, और Postman, Bruno, Insomnia और Hoppscotch के लिए एक्सपोर्ट करता है। किसी अलग क्लाइंट के उलट, यह वे कॉल भी रिकॉर्ड करता है जो आपका वेब ऐप करता है। इसमें कोई क्लाउड वर्कस्पेस या टीम सिंक नहीं है।</p></div></div>
       <div class="qa-open"><h3>RequestFox, DevTools के Network पैनल से कैसे अलग है?</h3><div class="a"><p>DevTools हर request दिखाता है और परखना आप पर छोड़ता है। RequestFox फ़ेल, धीमी, दोहराई गई और दोबारा कोशिश की गई कॉल को होते ही फ़्लैग करता है, हर कॉल को उस क्लिक से जोड़ता है जिससे वह हुई, हर एंडपॉइंट के आपके नियम जाँचता है, और सेशन “हिस्ट्री” में रखता है ताकि आप आज के रन की तुलना कल के रन से कर सकें। किसी पेज के लोड की गई हर चीज़ पर कच्ची, लाइव नज़र के लिए DevTools बेहतर है।</p></div></div>
+      <div class="qa-open"><h3>RequestFox इंस्टॉल करते समय या रिकॉर्डिंग शुरू करें दबाने पर ब्राउज़र चेतावनी क्यों दिखाता है?</h3><div class="a"><p>इंस्टॉल के समय Chrome और Edge कहते हैं कि RequestFox “आपकी ब्राउज़िंग हिस्ट्री पढ़” सकता है, और Firefox कहता है “ब्राउज़र टैब तक पहुँच”। यह एक ही अनुमति है, <code>tabs</code>: RequestFox उन टैब का पता और शीर्षक पढ़ता है जिन्हें आप रिकॉर्ड करते हैं और सामने वाले टैब का, ताकि रिकॉर्डिंग को नाम दे सके और दिखा सके कि कॉल किस पेज से आई। आप जिन पेजों पर जाते हैं उनकी कोई सूची यह नहीं रखता। बाकी हर अनुमति का एक ही काम है, जैसे <code>storage</code> आपकी सेटिंग आपके डिवाइस पर रखता है। पहली बार रिकॉर्डिंग शुरू करें दबाने पर ब्राउज़र वेबसाइटों तक पहुँच माँगता है; आप उसे ब्राउज़र की एक्सटेंशन सेटिंग में वापस ले सकते हैं। जो कुछ यह पढ़ता है वह आपके डिवाइस से बाहर नहीं जाता। हर अनुमति <a href="../privacy.html#permissions">गोपनीयता नीति</a> में दर्ज है।</p></div></div>
       <p class="more"><a href="../faq.html">और सवाल-जवाब</a></p>
     </div>
   </section>
@@ -343,10 +350,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-hi" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-hi" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-hi" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -389,7 +399,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../" hreflang="en" lang="en">English</a> · <a href="../es/" hreflang="es" lang="es">Español</a> · <a href="./" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a> · <a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../ru/" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../ko/" hreflang="ko" lang="ko">한국어</a> · <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

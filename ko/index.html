@@ -62,8 +62,8 @@
   "url": "https://requestfox.accessisight.com/",
   "image": "https://requestfox.accessisight.com/img/og-index.jpg",
   "screenshot": "https://requestfox.accessisight.com/img/recording-light.webp",
-  "softwareVersion": "2.6.0",
-  "dateModified": "2026-12-07",
+  "softwareVersion": "2.7.0",
+  "dateModified": "2026-12-09",
   "isAccessibleForFree": true,
   "inLanguage": ["en", "ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "pt-BR", "ru", "tr", "zh-CN"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -78,6 +78,7 @@
     "Detects API contract drift when a response's JSON shape changes, and checks calls against a linked OpenAPI spec or GraphQL schema",
     "Per-endpoint checks on status, latency, fields, headers, a JSON Schema or XPath",
     "Replay and edit-and-replay any recorded request",
+    "Swaps a script or stylesheet a page loads for your own version, signs, hashes and encodes values in any field without a script (also in Firefox), jumps to anything with Ctrl+K, and saves a report with a screen video",
     "Mock responses, or make a call fail, slow down or pause for editing; rule sets and mock sets that stay on, request or response rewriting with a script, and slowing the whole tab (Chrome and Edge)",
     "Compose requests with environments, {{variables}}, auth helpers including OAuth 2.0 (with device code), OAuth 1.0a, JWT Bearer signing and AWS Signature v4, saved collections, a cookie jar, and several requests open at once",
     "Saved response examples and notes on requests, collections and folders",
@@ -85,7 +86,7 @@
     "Tests MCP servers, reads calls to language-model APIs, and can be driven by a local AI agent over MCP with every send waiting for a click; RequestFox itself runs without any AI model",
     "Advice on caching and compression, and a check that a response stays the same as last time",
     "Imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, OpenAPI 3 and Swagger 2 specs, WSDL, HAR files and cURL commands",
-    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 15 languages",
+    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 20 languages",
     "Generates Playwright and Cypress tests and k6, JMeter, Gatling and Locust load tests from recorded traffic",
     "Hides Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs by default",
     "Runs entirely in the browser: no account, no server, no analytics"
@@ -179,7 +180,7 @@
         <ul>
           <li>브라우저 탭이 보내는 것만 봅니다. 모바일 앱과 데스크톱 앱에는 <a href="../compare-proxy-tools.html">HTTP Toolkit, Proxyman, Charles</a> 같은 프록시 도구가 필요합니다.</li>
           <li>팀 작업 공간이나 클라우드 동기화는 일부러 없습니다. 작업은 파일로 공유하세요: 컬렉션, 세션, HAR, 보고서.</li>
-          <li>스크립트는 Chrome과 Edge에서만 실행됩니다. Firefox는 확장 프로그램이 실행 중에 입력된 코드를 실행하도록 허용하지 않습니다.</li>
+          <li>스크립트는 Chrome과 Edge에서만 실행됩니다. Firefox는 확장 프로그램이 실행 중에 입력된 코드를 실행하도록 허용하지 않습니다. Firefox에서는 <a href="../guide-sign-encode-values-in-requests.html">값 도우미</a>가 흔한 작업을 처리합니다.</li>
           <li>네이티브 gRPC나 MQTT 클라이언트는 없습니다(gRPC-Web과 Connect만 지원).</li>
         </ul>
         <p><a href="../compare.html">모든 비교, 출처와 함께</a></p>
@@ -237,6 +238,7 @@
           <h3 id="r2">서버가 돌려주는 내용 바꾸기</h3>
           <p>호출을 열고 '모의'를 누르세요. 실제 상태와 본문이 바로 고칠 수 있게 들어 있습니다. '모의 응답 만들기'를 누르고 페이지를 새로고침하면 페이지가 내 응답을 받습니다. 규칙으로 백엔드를 건드리지 않고 호출을 실패시키거나, 느리게 하거나, 잠시 멈출 수도 있습니다. 규칙 세트와 모의 세트는 기록하지 않을 때도 끌 때까지 켜 둘 수 있습니다.</p>
           <p>Chrome과 Edge에서는 탭 전체를 느리게 하거나, 스크립트로 요청이나 응답을 다시 쓸 수도 있습니다. 바꾼 호출에는 <span class="badge info" data-ui>모의</span> 또는 <span class="badge info" data-ui>시뮬레이션</span> 라벨이 붙으므로 아무도 진짜 버그로 착각하지 않습니다.</p>
+          <p>“페이지 파일 표시”를 켜면 스크립트나 스타일시트도 직접 만든 버전으로 바꿀 수 있습니다. <a href="../guide-override-page-script-stylesheet.html">페이지의 스크립트나 스타일시트를 덮어쓰는 방법</a></p>
           <p><a href="guide-mock-api-response.html">API 응답을 모의로 만드는 방법</a></p>
         </div>
         <figure class="plate"><picture><source srcset="../img/ko/mock-dark.webp 1x, ../img/ko/mock-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="../img/ko/mock-light.webp" srcset="../img/ko/mock-light.webp 1x, ../img/ko/mock-light@2x.webp 2x" width="380" height="570" loading="lazy" alt="기록된 호출의 '모의' 대화 상자: 바꿀 수 있는 상태와 본문, 그리고 '모의 응답 만들기' 버튼" /></picture></figure>
@@ -279,6 +281,10 @@
           </div>
         </div>
       </article>
+      <figure class="film">
+        <video controls preload="none" muted playsinline poster="../img/requestfox-mock-poster.webp" width="960" height="540" aria-describedby="film-text"><source src="../img/requestfox-mock.mp4" type="video/mp4" /></video>
+        <figcaption id="film-text">20초, 소리 없음: 실패한 호출의 응답을 바꾸고 페이지를 새로 고치면, 페이지가 내가 만든 응답을 받습니다.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -297,7 +303,7 @@
   <section class="sect numbers" id="facts" aria-labelledby="facts-title">
     <div class="wrap">
       <h2 id="facts-title" class="sr">한눈에 보기</h2>
-      <p class="figures"><b>다른 API 앱 5&nbsp;개</b>의 컬렉션을 읽고, <b>15&nbsp;개 언어</b>로 코드를 쓰며, 기록을 <b>6&nbsp;개 도구</b>용 테스트로 바꾸고, <b>14&nbsp;개 언어</b>를 지원합니다. 비용은 <b>없습니다</b>.</p>
+      <p class="figures"><b>다른 API 앱 5&nbsp;개</b>의 컬렉션을 읽고, <b>20&nbsp;개 언어</b>로 코드를 쓰며, 기록을 <b>6&nbsp;개 도구</b>용 테스트로 바꾸고, <b>14&nbsp;개 언어</b>를 지원합니다. 비용은 <b>없습니다</b>.</p>
       <dl class="spec">
         <div><dt>지원 환경</dt><dd>Google Chrome과 Microsoft Edge(사이드 패널), Mozilla Firefox(사이드바)</dd></div>
         <div><dt>가격</dt><dd>무료, 유료 요금제 없음</dd></div>
@@ -305,8 +311,8 @@
         <div><dt>데이터가 머무는 곳</dt><dd>사용자의 브라우저 안. RequestFox 서버도, 분석도 없습니다.</dd></div>
         <div><dt>비밀 값</dt><dd>Authorization 헤더, 쿠키, 비밀번호, 카드·OTP 필드, Bearer 토큰, JWT는 기본적으로 가려짐</dd></div>
         <div><dt>인터페이스 언어</dt><dd>14</dd></div>
-        <div><dt>버전</dt><dd>2.6.0, <a href="../changelog.html">바뀐 점</a></dd></div>
-        <div><dt>라이선스</dt><dd>무료로 쓸 수 있지만 오픈 소스는 아닙니다. 복사는 허용되지 않습니다(<a href="../licence.html">라이선스</a>). 코드는 확장 프로그램 안에 읽을 수 있는 형태로 들어 있어 직접 확인할 수 있습니다.</dd></div>
+        <div><dt>버전</dt><dd>2.7.0, <a href="../changelog.html">바뀐 점</a></dd></div>
+        <div><dt>라이선스</dt><dd>무료로 쓸 수 있지만 오픈 소스는 아닙니다. 복사는 허용되지 않습니다(<a href="licence.html">라이선스</a>). 코드는 확장 프로그램 안에 읽을 수 있는 형태로 들어 있어 직접 확인할 수 있습니다.</dd></div>
         <div><dt>만든 곳</dt><dd>AccessiSight</dd></div>
       </dl>
     </div>
@@ -320,6 +326,7 @@
       <div class="qa-open"><h3>RequestFox는 AI를 사용하나요?</h3><div class="a"><p>아니요. RequestFox는 어떤 AI 모델도 실행하지 않습니다. 직접 만드는 AI 도구는 테스트할 수 있습니다: MCP 서버, 그리고 페이지가 언어 모델 API로 보내는 호출입니다. 'MCP 제어'를 켜면(기본값은 꺼짐) 내 컴퓨터의 AI 에이전트가 RequestFox를 조작할 수 있으며, 모든 보내기는 사용자의 클릭을 기다립니다.</p></div></div>
       <div class="qa-open"><h3>브라우저에서 동작하는 무료 Postman 대안이 있나요?</h3><div class="a"><p>RequestFox는 '작성' 기능이 있는 무료 브라우저 확장 프로그램입니다. 환경, {{변수}}, OAuth 2.0을 포함한 인증 도우미, 저장된 컬렉션이 있습니다. Postman, Insomnia, Bruno, Hoppscotch, Thunder Client 컬렉션을 가져오고, Postman, Bruno, Insomnia, Hoppscotch용으로 내보냅니다. 독립 실행형 클라이언트와 달리 웹 앱이 보내는 호출도 기록합니다. 클라우드 작업 공간이나 팀 동기화는 없습니다.</p></div></div>
       <div class="qa-open"><h3>RequestFox는 DevTools의 Network 패널과 무엇이 다른가요?</h3><div class="a"><p>DevTools는 모든 요청을 보여 주고 판단은 사용자에게 맡깁니다. RequestFox는 실패, 느림, 중복, 재시도 호출에 발생하는 순간 플래그를 붙이고, 각 호출을 그것을 일으킨 클릭과 연결하며, 엔드포인트별 규칙을 검사하고, 세션을 '내역'에 보관해 오늘의 실행을 어제와 비교할 수 있게 합니다. 페이지가 불러오는 모든 것을 날것 그대로 실시간으로 보려면 DevTools가 더 낫습니다.</p></div></div>
+      <div class="qa-open"><h3>RequestFox를 설치하거나 “기록 시작”을 누를 때 브라우저가 경고를 보여 주는 이유가 무엇인가요?</h3><div class="a"><p>설치할 때 Chrome과 Edge는 RequestFox가 “방문 기록을 읽을” 수 있다고 하고, Firefox는 “브라우저 탭에 접근”이라고 합니다. 이것은 <code>tabs</code> 하나의 권한입니다. RequestFox는 기록 중인 탭과 앞에 있는 탭의 주소와 제목을 읽어서 기록에 이름을 붙이고 호출이 어느 페이지에서 왔는지 보여 줍니다. 방문한 페이지의 목록은 저장하지 않습니다. 나머지 권한은 각각 한 가지 일만 하며, 예를 들어 <code>storage</code>는 설정을 기기에 보관합니다. “기록 시작”을 처음 누르면 브라우저가 웹사이트 접근 권한을 묻고, 이 권한은 브라우저의 확장 프로그램 설정에서 회수할 수 있습니다. 읽은 내용은 기기 밖으로 나가지 않습니다. 모든 권한은 <a href="../privacy.html#permissions">개인정보 처리방침</a>에 나와 있습니다.</p></div></div>
       <p class="more"><a href="../faq.html">질문과 답변 더 보기</a></p>
     </div>
   </section>
@@ -343,10 +350,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-ko" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-ko" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-ko" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -389,7 +399,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../" hreflang="en" lang="en">English</a> · <a href="../es/" hreflang="es" lang="es">Español</a> · <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../ru/" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="./" hreflang="ko" lang="ko" aria-current="true">한국어</a> · <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

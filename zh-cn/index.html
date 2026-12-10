@@ -62,8 +62,8 @@
   "url": "https://requestfox.accessisight.com/",
   "image": "https://requestfox.accessisight.com/img/og-index.jpg",
   "screenshot": "https://requestfox.accessisight.com/img/recording-light.webp",
-  "softwareVersion": "2.6.0",
-  "dateModified": "2026-12-07",
+  "softwareVersion": "2.7.0",
+  "dateModified": "2026-12-09",
   "isAccessibleForFree": true,
   "inLanguage": ["en", "ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "pt-BR", "ru", "tr", "zh-CN"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -78,6 +78,7 @@
     "Detects API contract drift when a response's JSON shape changes, and checks calls against a linked OpenAPI spec or GraphQL schema",
     "Per-endpoint checks on status, latency, fields, headers, a JSON Schema or XPath",
     "Replay and edit-and-replay any recorded request",
+    "Swaps a script or stylesheet a page loads for your own version, signs, hashes and encodes values in any field without a script (also in Firefox), jumps to anything with Ctrl+K, and saves a report with a screen video",
     "Mock responses, or make a call fail, slow down or pause for editing; rule sets and mock sets that stay on, request or response rewriting with a script, and slowing the whole tab (Chrome and Edge)",
     "Compose requests with environments, {{variables}}, auth helpers including OAuth 2.0 (with device code), OAuth 1.0a, JWT Bearer signing and AWS Signature v4, saved collections, a cookie jar, and several requests open at once",
     "Saved response examples and notes on requests, collections and folders",
@@ -85,7 +86,7 @@
     "Tests MCP servers, reads calls to language-model APIs, and can be driven by a local AI agent over MCP with every send waiting for a click; RequestFox itself runs without any AI model",
     "Advice on caching and compression, and a check that a response stays the same as last time",
     "Imports Postman, Insomnia, Bruno, Hoppscotch and Thunder Client collections, OpenAPI 3 and Swagger 2 specs, WSDL, HAR files and cURL commands",
-    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 15 languages",
+    "Exports an HTML report, HAR, CSV, JSON, a Postman collection, collections for Bruno, Insomnia and Hoppscotch, an API docs page, OpenAPI 3.0, and code in 20 languages",
     "Generates Playwright and Cypress tests and k6, JMeter, Gatling and Locust load tests from recorded traffic",
     "Hides Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs by default",
     "Runs entirely in the browser: no account, no server, no analytics"
@@ -179,7 +180,7 @@
         <ul>
           <li>它只能看到浏览器标签页发出的内容。移动应用和桌面应用需要代理工具，例如 <a href="../compare-proxy-tools.html">HTTP Toolkit、Proxyman 或 Charles</a>。</li>
           <li>没有团队工作区，也没有云同步，这是有意为之。以文件形式分享工作：集合、会话、HAR 和报告。</li>
-          <li>脚本只在 Chrome 和 Edge 中运行：Firefox 不允许扩展运行在运行时输入的代码。</li>
+          <li>脚本只在 Chrome 和 Edge 中运行：Firefox 不允许扩展运行在运行时输入的代码。 在 Firefox 中，<a href="../guide-sign-encode-values-in-requests.html">值函数</a>可以完成常见的工作。</li>
           <li>没有原生 gRPC 或 MQTT 客户端（仅支持 gRPC-Web 和 Connect）。</li>
         </ul>
         <p><a href="../compare.html">所有对比，附带来源</a></p>
@@ -237,6 +238,7 @@
           <h3 id="r2">改变服务器返回的内容</h3>
           <p>打开一个调用并按“模拟”：它真实的状态码和响应体都摆在那里等你修改。再按确认用的“模拟”，重新加载页面，页面拿到的就是你的响应。规则还能让调用失败、变慢或暂停，完全不用碰后端。规则集和模拟集在没有录制时也可以一直开着，直到你关掉它们。</p>
           <p>在 Chrome 和 Edge 中，你还可以拖慢整个标签页，或用脚本改写请求或响应。被你改动过的调用会带上 <span class="badge info" data-ui>已模拟</span> 或 <span class="badge info" data-ui>注入故障</span> 标签，所以没人会把它们当成真正的 bug。</p>
+          <p>打开“显示页面文件”后，脚本或样式表也可以换成你自己的版本。 <a href="../guide-override-page-script-stylesheet.html">如何替换页面的脚本或样式表</a></p>
           <p><a href="guide-mock-api-response.html">如何模拟 API 响应</a></p>
         </div>
         <figure class="plate"><picture><source srcset="../img/zh-cn/mock-dark.webp 1x, ../img/zh-cn/mock-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="../img/zh-cn/mock-light.webp" srcset="../img/zh-cn/mock-light.webp 1x, ../img/zh-cn/mock-light@2x.webp 2x" width="380" height="570" loading="lazy" alt="已录制调用上的“模拟”对话框：可修改的状态码和响应体，以及“模拟”按钮" /></picture></figure>
@@ -279,6 +281,10 @@
           </div>
         </div>
       </article>
+      <figure class="film">
+        <video controls preload="none" muted playsinline poster="../img/requestfox-mock-poster.webp" width="960" height="540" aria-describedby="film-text"><source src="../img/requestfox-mock.mp4" type="video/mp4" /></video>
+        <figcaption id="film-text">20 秒，无声：改掉一次失败调用的响应，重新加载页面，页面就会收到你的响应。</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -297,7 +303,7 @@
   <section class="sect numbers" id="facts" aria-labelledby="facts-title">
     <div class="wrap">
       <h2 id="facts-title" class="sr">基本信息</h2>
-      <p class="figures">它能读取来自 <b>5&nbsp;个其他 API 应用</b>的集合，生成 <b>15&nbsp;种语言</b>的代码，把一次录制变成 <b>6&nbsp;种工具</b>的测试，界面支持 <b>14&nbsp;种语言</b>。费用是<b>零</b>。</p>
+      <p class="figures">它能读取来自 <b>5&nbsp;个其他 API 应用</b>的集合，生成 <b>20&nbsp;种语言</b>的代码，把一次录制变成 <b>6&nbsp;种工具</b>的测试，界面支持 <b>14&nbsp;种语言</b>。费用是<b>零</b>。</p>
       <dl class="spec">
         <div><dt>运行环境</dt><dd>Google Chrome 和 Microsoft Edge（侧边栏）、Mozilla Firefox（侧边栏）</dd></div>
         <div><dt>价格</dt><dd>免费，没有付费版</dd></div>
@@ -305,8 +311,8 @@
         <div><dt>你的数据存放在哪里</dt><dd>在你的浏览器里。没有 RequestFox 服务器，也没有分析统计。</dd></div>
         <div><dt>机密信息</dt><dd>Authorization 请求头、Cookie、密码、银行卡和 OTP 字段、Bearer 令牌和 JWT 默认都会隐藏</dd></div>
         <div><dt>界面语言</dt><dd>14</dd></div>
-        <div><dt>版本</dt><dd>2.6.0，<a href="../changelog.html">更新了什么</a></dd></div>
-        <div><dt>许可证</dt><dd>可免费使用，但不是开源软件：不允许复制（<a href="../licence.html">许可证</a>）。代码以可读形式放在扩展里，你可以自己检查。</dd></div>
+        <div><dt>版本</dt><dd>2.7.0，<a href="../changelog.html">更新了什么</a></dd></div>
+        <div><dt>许可证</dt><dd>可免费使用，但不是开源软件：不允许复制（<a href="licence.html">许可证</a>）。代码以可读形式放在扩展里，你可以自己检查。</dd></div>
         <div><dt>开发者</dt><dd>AccessiSight</dd></div>
       </dl>
     </div>
@@ -320,6 +326,7 @@
       <div class="qa-open"><h3>RequestFox 使用 AI 吗？</h3><div class="a"><p>不使用。RequestFox 不运行任何 AI 模型。它可以测试你构建的 AI 工具：MCP 服务器，以及页面对大语言模型 API 发出的调用。开启 MCP 控制（默认关闭）后，你自己电脑上的 AI 智能体可以操作它，而每一次发送都要等你点击确认。</p></div></div>
       <div class="qa-open"><h3>有没有在浏览器里运行的免费 Postman 替代品？</h3><div class="a"><p>RequestFox 是一款带“撰写”功能的免费浏览器扩展：环境、{{变量}}、包括 OAuth 2.0 在内的认证助手，以及已保存的集合。它能导入 Postman、Insomnia、Bruno、Hoppscotch 和 Thunder Client 的集合，并导出到 Postman、Bruno、Insomnia 和 Hoppscotch。与独立客户端不同，它还会录制你的 Web 应用发出的调用。它没有云端工作区，也没有团队同步。</p></div></div>
       <div class="qa-open"><h3>RequestFox 和 DevTools 的 Network 面板有什么不同？</h3><div class="a"><p>DevTools 显示每一个请求，判断留给你自己。RequestFox 在调用发生时就标记失败、缓慢、重复和重试的调用，把每个调用关联到引发它的点击，检查你为每个端点设的规则，并把会话保存在“历史”中，让你可以把今天的运行和昨天的对比。若要原原本本、实时地查看页面加载的一切，DevTools 更合适。</p></div></div>
+      <div class="qa-open"><h3>安装 RequestFox 或点“开始录制”时，浏览器为什么会弹出警告？</h3><div class="a"><p>安装时，Chrome 和 Edge 会说 RequestFox 可以“读取你的浏览记录”，Firefox 则说“访问浏览器标签页”。这其实是一项权限，<code>tabs</code>：RequestFox 读取你正在录制的标签页和最前面标签页的地址与标题，用来给录制起名，并显示某个调用来自哪个页面。它不保存你访问过的页面列表。其他每项权限只做一件事，例如 <code>storage</code> 把你的设置保存在你的设备上。第一次点“开始录制”时，浏览器会询问是否允许访问网站，你可以在浏览器的扩展设置里收回。它读到的任何内容都不会离开你的设备。所有权限都列在<a href="../privacy.html#permissions">隐私政策</a>里。</p></div></div>
       <p class="more"><a href="../faq.html">更多问题与解答</a></p>
     </div>
   </section>
@@ -343,10 +350,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-zh-cn" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-zh-cn" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=home-zh-cn" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -389,7 +399,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../" hreflang="en" lang="en">English</a> · <a href="../es/" hreflang="es" lang="es">Español</a> · <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文(简体)</a> · <a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../ru/" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../ko/" hreflang="ko" lang="ko">한국어</a> · <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

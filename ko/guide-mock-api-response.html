@@ -121,7 +121,7 @@
     "url": "https://requestfox.accessisight.com/"
   },
   "datePublished": "2026-11-17",
-  "dateModified": "2026-12-06"
+  "dateModified": "2026-12-09"
 }</script>
 </head>
 <body>
@@ -147,7 +147,7 @@
         <nav class="crumbs" aria-label="이동 경로"><ol><li><a href="./">홈</a></li><li><a href="../guides.html">가이드</a></li><li><span aria-current="page">API 응답 모의로 만들기</span></li></ol></nav>
         <h1 id="title">백엔드 없이 API 응답을 모의로 만드는 방법</h1>
         <p class="answer">RequestFox는 백엔드 없이 API 응답을 모의로 만들 수 있는 브라우저 확장 프로그램입니다. 기록된 호출을 열고 카드에서 '모의'를 누른 뒤, 원하면 상태나 본문을 바꾸고 '모의 응답 만들기'를 누른 다음 페이지를 새로고침하세요. 그 뒤로 페이지가 fetch와 XMLHttpRequest로 보내는 호출에는 서버의 응답 대신 내 응답이 돌아가고, 호출에는 '모의' 라벨이 붙습니다. Chrome DevTools의 로컬 재정의(local overrides)와 Mock Service Worker도 방법이며, 아래에서 비교합니다.</p>
-        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · RequestFox 2.6.0 기준, <time datetime="2026-12-07">2026년 12월 7일</time>에 확인.</p>
+        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · RequestFox 2.7.0 기준, <time datetime="2026-12-09">2026년 12월 9일</time>에 확인.</p>
       </div>
       <figure class="fig">
         <div class="shot">
@@ -220,7 +220,10 @@
           <li><strong>모의</strong>: 작성한 응답을 돌려줍니다.</li>
           <li><strong>중단점(요청)</strong> 또는 <strong>중단점(응답)</strong>: 호출을 멈춰서, 계속 진행되기 전에 수정할 수 있게 합니다.</li>
           <li><strong>순환</strong>: 호출마다 다르게 답합니다.</li>
+          <li><strong>응답 바꾸기</strong>: 실제 호출은 그대로 나가고, 페이지는 찾은 부분이 바뀐 응답을 받습니다. 스크립트 없이 모든 브라우저에서 됩니다.</li>
+          <li><strong>응답하지 않음</strong>: 서버가 끝내 답하지 않은 것처럼 호출을 붙잡아 둡니다.</li>
         </ul>
+        <p>규칙은 요청 헤더를 기다릴 수도 있습니다: <span class="ui">요청에 이 헤더가 있을 때만</span>.</p>
         <p>일부러 고장 낸 호출에는 '시뮬레이션' 라벨이 붙습니다.</p>
         <figure class="fig">
           <div class="shot">
@@ -232,7 +235,7 @@
 
       <section class="block" id="done" aria-labelledby="done-title">
         <h2 id="done-title">끝났을 때</h2>
-        <p>호출의 카드에는 '모의 설정됨'이 표시됩니다. 누르면 응답 수정, 기록 없이도 켜 두기, 끄기, 모의 삭제를 할 수 있습니다. '중지' 뒤에는 '모의 일시 중지됨'이 표시되고, 모의 응답은 다음 기록을 기다립니다. 규칙이 하나라도 켜져 있는 동안 기록 바에 '모의 응답 켜짐 (n)'이 표시되며, 누르면 모든 규칙을 볼 수 있습니다. 모의 응답은 RequestFox가 그 탭을 기록하는 동안에만(기록 없이도 켜 둔 경우는 예외) 답하고, 페이지가 fetch나 XMLHttpRequest로 보내는 호출에만 답합니다(워커의 호출, 이미지, 스크립트는 제외).</p>
+        <p>호출의 카드에는 '모의 설정됨'이 표시됩니다. 누르면 응답 수정, 기록 없이도 켜 두기, 끄기, 모의 삭제를 할 수 있습니다. '중지' 뒤에는 '모의 일시 중지됨'이 표시되고, 모의 응답은 다음 기록을 기다립니다. 규칙이 하나라도 켜져 있는 동안 기록 바에 '모의 응답 켜짐 (n)'이 표시되며, 누르면 모든 규칙을 볼 수 있습니다. 모의 응답은 RequestFox가 그 탭을 기록하는 동안에만(기록 없이도 켜 둔 경우는 예외) 답하고, 페이지가 fetch나 XMLHttpRequest로 보내는 호출에만 답합니다(워커의 호출은 제외). 스크립트, 스타일시트, 이미지, 글꼴에는 <a href="../guide-override-page-script-stylesheet.html">이 파일 모의하기</a>를 쓰세요.</p>
       </section>
 
       <section class="block" id="other-ways" aria-labelledby="other-ways-title">
@@ -244,7 +247,7 @@
             <tbody>
               <tr><th scope="row">어디에 있나</th><td data-col="DevTools 로컬 재정의">Chrome DevTools 안. 변경 내용은 직접 고른 폴더에 파일로 저장됩니다 [1]</td><td data-col="Mock Service Worker">내 프로젝트 코드 안의 라이브러리 [2]</td><td data-col="RequestFox 모의 규칙">확장 프로그램 안, 페이지 옆</td></tr>
               <tr><th scope="row">앱 코드가 필요한가</th><td data-col="DevTools 로컬 재정의">아니요. 접근 권한이 없는 리소스도 모의로 만들 수 있습니다 [1]</td><td data-col="Mock Service Worker">예</td><td data-col="RequestFox 모의 규칙">아니요</td></tr>
-              <tr><th scope="row">무엇을 바꾸나</th><td data-col="DevTools 로컬 재정의">응답의 내용과 헤더(XHR와 fetch 응답 포함) [1]</td><td data-col="Mock Service Worker">앱이 보내는 요청: 가로채고, 관찰하고, 바꿉니다 [2]</td><td data-col="RequestFox 모의 규칙">기록한 호출의 상태, 헤더, 본문. 또는 호출을 실패하게, 느리게, 멈추게 합니다</td></tr>
+              <tr><th scope="row">무엇을 바꾸나</th><td data-col="DevTools 로컬 재정의">응답의 내용과 헤더(XHR와 fetch 응답 포함) [1]</td><td data-col="Mock Service Worker">앱이 보내는 요청: 가로채고, 관찰하고, 바꿉니다 [2]</td><td data-col="RequestFox 모의 규칙">기록한 호출의 상태, 헤더, 본문. 또는 호출을 실패하게, 느리게, 멈추게 합니다; '이 파일 모의하기'는 페이지의 스크립트, 스타일시트, 이미지, 글꼴을 바꿉니다</td></tr>
               <tr><th scope="row">알아 둘 점</th><td data-col="DevTools 로컬 재정의">재정의가 켜져 있는 동안 브라우저 캐시를 끕니다 [1]</td><td data-col="Mock Service Worker">브라우저에서는 Service Worker API를 쓰고, Node.js에서는 다르게 동작합니다 [2]</td><td data-col="RequestFox 모의 규칙">페이지가 보내는 fetch와 XMLHttpRequest 호출을 바꾸고, '모의' 또는 '시뮬레이션' 라벨을 붙입니다</td></tr>
             </tbody>
           </table>
@@ -285,13 +288,14 @@
           <li>Postman Docs, 'Mock APIs and their dependencies in Postman'. <time datetime="2026-12-06">2026년 12월 6일</time>에 확인. <a href="https://learning.postman.com/docs/design-apis/mock-apis/overview/" rel="noopener noreferrer">learning.postman.com</a></li>
           <li>Postman Docs, 'Create a Postman mock server from a mock or a collection'. <time datetime="2026-12-06">2026년 12월 6일</time>에 확인. <a href="https://learning.postman.com/docs/design-apis/mock-apis/set-up-mock-servers/" rel="noopener noreferrer">learning.postman.com</a></li>
         </ol>
-        <p class="note">여기에 오래된 내용이 있나요? <a href="../privacy.html#contact">개인정보처리방침</a>에 있는 주소로 알려 주시면 고치겠습니다.</p>
+        <p class="note">여기에 오래된 내용이 있나요? <a href="../privacy.html#contact">개인정보처리방침</a>에 있는 주소로 알려 주시면 기록해 두겠습니다.</p>
       </section>
 
       <section class="block" id="next" aria-labelledby="next-title">
         <h2 id="next-title">다음</h2>
         <ul class="cards">
           <li><a href="../guide-replay-edit-request.html">요청 다시 보내기와 수정</a><p>기록된 호출을 바꾸거나 그대로 다시 보내세요.</p></li>
+          <li><a href="../guide-override-page-script-stylesheet.html">페이지의 스크립트나 스타일시트 덮어쓰기</a><p>페이지가 불러오는 JavaScript나 CSS 파일을 직접 만든 버전으로 바꿉니다.</p></li>
           <li><a href="../use-frontend-developers.html">프런트엔드 개발자를 위해</a><p>백엔드 없이 로딩, 빈 상태, 오류 상태를.</p></li>
         </ul>
         <p><a href="../guides.html">가이드</a></p>
@@ -311,10 +315,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-ko" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-ko" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-ko" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -357,7 +364,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../guide-mock-api-response.html" hreflang="en" lang="en">English</a> · <a href="../es/guide-mock-api-response.html" hreflang="es" lang="es">Español</a> · <a href="../hi/guide-mock-api-response.html" hreflang="hi" lang="hi">हिन्दी</a> · <a href="../zh-cn/guide-mock-api-response.html" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/guide-mock-api-response.html" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/guide-mock-api-response.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/guide-mock-api-response.html" hreflang="fr" lang="fr">Français</a> · <a href="../ru/guide-mock-api-response.html" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/guide-mock-api-response.html" hreflang="ja" lang="ja">日本語</a> · <a href="../de/guide-mock-api-response.html" hreflang="de" lang="de">Deutsch</a> · <a href="guide-mock-api-response.html" hreflang="ko" lang="ko" aria-current="true">한국어</a> · <a href="../id/guide-mock-api-response.html" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/guide-mock-api-response.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/guide-mock-api-response.html" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

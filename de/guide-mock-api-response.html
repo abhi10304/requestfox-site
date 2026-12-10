@@ -121,7 +121,7 @@
     "url": "https://requestfox.accessisight.com/"
   },
   "datePublished": "2026-11-17",
-  "dateModified": "2026-12-06"
+  "dateModified": "2026-12-09"
 }</script>
 </head>
 <body>
@@ -147,7 +147,7 @@
         <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="./">Start</a></li><li><a href="../guides.html">Anleitungen</a></li><li><span aria-current="page">Eine API-Antwort mocken</span></li></ol></nav>
         <h1 id="title">Wie du eine API-Antwort ohne Backend mockst</h1>
         <p class="answer">RequestFox ist eine Browsererweiterung, die eine API-Antwort ohne Backend mocken kann: Öffne einen aufgezeichneten Aufruf, klicke auf seiner Karte auf „Mock“, ändere den Status oder den Body, wenn du willst, klicke auf „Mocken“ und lade die Seite neu. Ab dann bekommt die Seite deine Antwort statt der des Servers, für die Aufrufe, die sie mit fetch und XMLHttpRequest macht, und der Aufruf ist als „Gemockt“ markiert. Die Local Overrides der Chrome DevTools und Mock Service Worker sind zwei andere Wege, unten verglichen.</p>
-        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · Für RequestFox 2.6.0, geprüft am <time datetime="2026-12-07">7. Dezember 2026</time>.</p>
+        <p class="byline"><a href="../about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a> · Für RequestFox 2.7.0, geprüft am <time datetime="2026-12-09">9. Dezember 2026</time>.</p>
       </div>
       <figure class="fig">
         <div class="shot">
@@ -220,7 +220,10 @@
           <li><strong>Mock</strong>: gibt die Antwort zurück, die du schreibst.</li>
           <li><strong>Breakpoint (Anfrage)</strong> oder <strong>Breakpoint (Antwort)</strong>: hält den Aufruf an, damit du ihn bearbeiten kannst, bevor er weitergeht.</li>
           <li><strong>Durchlaufen</strong>: antwortet bei jedem Aufruf anders.</li>
+          <li><strong>Antwort ändern</strong>: der echte Aufruf geht raus und die Seite bekommt seine Antwort, in der ersetzt ist, was du findest. Ohne Skript, in jedem Browser.</li>
+          <li><strong>Antwortet nie</strong>: hält den Aufruf zurück, als hätte der Server nie geantwortet.</li>
         </ul>
+        <p>Eine Regel kann auf einen Header der Anfrage warten: <span class="ui">Nur wenn die Anfrage diesen Header hat</span>.</p>
         <p>Aufrufe, die du absichtlich gestört hast, sind als „Simuliert“ markiert.</p>
         <figure class="fig">
           <div class="shot">
@@ -232,7 +235,7 @@
 
       <section class="block" id="done" aria-labelledby="done-title">
         <h2 id="done-title">Wenn du fertig bist</h2>
-        <p>Die Karte des Aufrufs sagt „Gemockt“: Klicke darauf, um die Antwort zu bearbeiten, den Mock ohne Aufzeichnung aktiv zu lassen, ihn auszuschalten oder zu löschen. Nach „Stopp“ sagt sie „Mock pausiert“: Der Mock wartet auf die nächste Aufzeichnung. Solange eine Regel an ist, sagt die Aufzeichnungsleiste „Mocks an (n)“; ein Klick darauf zeigt alle Regeln. Ein Mock antwortet nur, solange RequestFox den Tab aufzeichnet, außer du lässt ihn ohne Aufzeichnung aktiv, und nur auf Aufrufe, die die Seite mit fetch oder XMLHttpRequest macht (nicht auf die eines Workers, auf Bilder oder Skripte).</p>
+        <p>Die Karte des Aufrufs sagt „Gemockt“: Klicke darauf, um die Antwort zu bearbeiten, den Mock ohne Aufzeichnung aktiv zu lassen, ihn auszuschalten oder zu löschen. Nach „Stopp“ sagt sie „Mock pausiert“: Der Mock wartet auf die nächste Aufzeichnung. Solange eine Regel an ist, sagt die Aufzeichnungsleiste „Mocks an (n)“; ein Klick darauf zeigt alle Regeln. Ein Mock antwortet nur, solange RequestFox den Tab aufzeichnet, außer du lässt ihn ohne Aufzeichnung aktiv, und nur auf Aufrufe, die die Seite mit fetch oder XMLHttpRequest macht (nicht auf die eines Workers). Für ein Skript, ein Stylesheet, ein Bild oder eine Schrift nimm <a href="../guide-override-page-script-stylesheet.html">Diese Datei mocken</a>.</p>
       </section>
 
       <section class="block" id="other-ways" aria-labelledby="other-ways-title">
@@ -244,7 +247,7 @@
             <tbody>
               <tr><th scope="row">Wo es lebt</th><td data-col="DevTools Local Overrides">In den Chrome DevTools; Änderungen werden als Dateien in einem Ordner deiner Wahl gespeichert [1]</td><td data-col="Mock Service Worker">Eine Bibliothek im Code deines eigenen Projekts [2]</td><td data-col="Mock-Regel in RequestFox">In der Erweiterung, neben deiner Seite</td></tr>
               <tr><th scope="row">Braucht den Code der App</th><td data-col="DevTools Local Overrides">Nein; es kann Ressourcen mocken, auf die du keinen Zugriff hast [1]</td><td data-col="Mock Service Worker">Ja</td><td data-col="Mock-Regel in RequestFox">Nein</td></tr>
-              <tr><th scope="row">Was es ändert</th><td data-col="DevTools Local Overrides">Inhalt und Header einer Antwort, auch von XHR- und fetch-Antworten [1]</td><td data-col="Mock Service Worker">Die Anfragen, die deine App macht: Es fängt sie ab, beobachtet und ändert sie [2]</td><td data-col="Mock-Regel in RequestFox">Status, Header und Body eines aufgezeichneten Aufrufs; oder es lässt einen Aufruf fehlschlagen, langsam werden oder anhalten</td></tr>
+              <tr><th scope="row">Was es ändert</th><td data-col="DevTools Local Overrides">Inhalt und Header einer Antwort, auch von XHR- und fetch-Antworten [1]</td><td data-col="Mock Service Worker">Die Anfragen, die deine App macht: Es fängt sie ab, beobachtet und ändert sie [2]</td><td data-col="Mock-Regel in RequestFox">Status, Header und Body eines aufgezeichneten Aufrufs; oder es lässt einen Aufruf fehlschlagen, langsam werden oder anhalten; „Diese Datei mocken“ tauscht ein Skript, ein Stylesheet, ein Bild oder eine Schrift der Seite aus</td></tr>
               <tr><th scope="row">Gut zu wissen</th><td data-col="DevTools Local Overrides">Es schaltet den Browser-Cache aus, solange Overrides an sind [1]</td><td data-col="Mock Service Worker">Im Browser nutzt es die Service-Worker-API; in Node.js arbeitet es anders [2]</td><td data-col="Mock-Regel in RequestFox">Es ändert fetch- und XMLHttpRequest-Aufrufe der Seite und markiert sie als „Gemockt“ oder „Simuliert“</td></tr>
             </tbody>
           </table>
@@ -285,13 +288,14 @@
           <li>Postman Docs, „Mock APIs and their dependencies in Postman“. Geprüft am <time datetime="2026-12-06">6. Dezember 2026</time>. <a href="https://learning.postman.com/docs/design-apis/mock-apis/overview/" rel="noopener noreferrer">learning.postman.com</a></li>
           <li>Postman Docs, „Create a Postman mock server from a mock or a collection“. Geprüft am <time datetime="2026-12-06">6. Dezember 2026</time>. <a href="https://learning.postman.com/docs/design-apis/mock-apis/set-up-mock-servers/" rel="noopener noreferrer">learning.postman.com</a></li>
         </ol>
-        <p class="note">Ist hier etwas veraltet? Schreib uns an die Adresse in der <a href="../privacy.html#contact">Datenschutzerklärung</a>, und wir korrigieren es.</p>
+        <p class="note">Ist hier etwas veraltet? Schreib uns an die Adresse in der <a href="../privacy.html#contact">Datenschutzerklärung</a>, und wir vermerken es.</p>
       </section>
 
       <section class="block" id="next" aria-labelledby="next-title">
         <h2 id="next-title">Weiter</h2>
         <ul class="cards">
           <li><a href="../guide-replay-edit-request.html">Eine Anfrage wiederholen und bearbeiten</a><p>Sende einen aufgezeichneten Aufruf erneut, geändert oder nicht.</p></li>
+          <li><a href="../guide-override-page-script-stylesheet.html">Skript oder Stylesheet einer Seite überschreiben</a><p>Tausche eine JavaScript- oder CSS-Datei, die die Seite lädt, gegen deine eigene Version.</p></li>
           <li><a href="../use-frontend-developers.html">Für Frontend-Entwickler</a><p>Lade-, Leer- und Fehlerzustände ohne das Backend.</p></li>
         </ul>
         <p><a href="../guides.html">Anleitungen</a></p>
@@ -311,10 +315,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="../features.html">Features</a></li>
+            <li><a href="../new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
             <li><a href="../faq.html">FAQ</a></li>
             <li><a href="../about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-de" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-de" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-mock-api-response-de" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -357,7 +364,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="../fonts/OFL.txt">SIL Open Font License</a>).</p>
       <nav class="foot-langs" aria-label="Languages"><p>This page in: <a href="../guide-mock-api-response.html" hreflang="en" lang="en">English</a> · <a href="../es/guide-mock-api-response.html" hreflang="es" lang="es">Español</a> · <a href="../hi/guide-mock-api-response.html" hreflang="hi" lang="hi">हिन्दी</a> · <a href="../zh-cn/guide-mock-api-response.html" hreflang="zh-CN" lang="zh-CN">中文(简体)</a> · <a href="../ar/guide-mock-api-response.html" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="../pt-br/guide-mock-api-response.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../fr/guide-mock-api-response.html" hreflang="fr" lang="fr">Français</a> · <a href="../ru/guide-mock-api-response.html" hreflang="ru" lang="ru">Русский</a> · <a href="../ja/guide-mock-api-response.html" hreflang="ja" lang="ja">日本語</a> · <a href="guide-mock-api-response.html" hreflang="de" lang="de" aria-current="true">Deutsch</a> · <a href="../ko/guide-mock-api-response.html" hreflang="ko" lang="ko">한국어</a> · <a href="../id/guide-mock-api-response.html" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="../tr/guide-mock-api-response.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="../it/guide-mock-api-response.html" hreflang="it" lang="it">Italiano</a></p></nav>
     </div>

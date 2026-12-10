@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>RequestFox Features: Record, Mock and Test APIs, No Account</title>
-<meta name="description" content="See what RequestFox does in your browser: record fetch, XHR, WebSocket and SSE, flag broken calls, mock, replay, copy code in 15 languages. See the list." />
+<meta name="description" content="See what RequestFox does in your browser: record fetch, XHR, WebSocket and SSE, flag broken calls, mock, replay, copy code in 20 languages. See the list." />
 <link rel="canonical" href="https://requestfox.accessisight.com/features.html" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RequestFox" />
 <meta property="og:title" content="RequestFox Features: Record, Mock and Test APIs, No Account" />
-<meta property="og:description" content="See what RequestFox does in your browser: record fetch, XHR, WebSocket and SSE, flag broken calls, mock, replay, copy code in 15 languages. See the list." />
+<meta property="og:description" content="See what RequestFox does in your browser: record fetch, XHR, WebSocket and SSE, flag broken calls, mock, replay, copy code in 20 languages. See the list." />
 <meta property="og:url" content="https://requestfox.accessisight.com/features.html" />
 <meta property="og:image" content="https://requestfox.accessisight.com/img/og-features.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -28,7 +28,7 @@
 <meta property="og:image:alt" content="RequestFox Features: Record, Mock and Test APIs, No Account" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="RequestFox Features: Record, Mock and Test APIs, No Account" />
-<meta name="twitter:description" content="See what RequestFox does in your browser: record fetch, XHR, WebSocket and SSE, flag broken calls, mock, replay, copy code in 15 languages. See the list." />
+<meta name="twitter:description" content="See what RequestFox does in your browser: record fetch, XHR, WebSocket and SSE, flag broken calls, mock, replay, copy code in 20 languages. See the list." />
 <meta name="twitter:image" content="https://requestfox.accessisight.com/img/og-features.jpg" />
 <meta property="og:locale" content="en_US" />
 <script type="application/ld+json">{
@@ -73,7 +73,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><span aria-current="page">Features</span></li></ol></nav>
         <h1 id="title">What the RequestFox API tester does</h1>
         <p class="answer"><strong>RequestFox</strong> is a free API tester and network monitor for Chrome, Edge and Firefox. It records the API calls a web app makes while you use it, flags the ones that went wrong, and lets you replay, mock, check and export them. All of it runs inside Chrome, Edge or Firefox, with no account and no server.</p>
-        <p class="byline">For RequestFox 2.6.0, checked <time datetime="2026-12-07">7 December 2026</time>.</p>
+        <p class="byline">For RequestFox 2.7.0, checked <time datetime="2026-12-09">9 December 2026</time>.</p>
       </div>
       <figure class="fig">
         <div class="shot">
@@ -96,6 +96,7 @@
         <li><a href="#checks">Checks and contracts</a></li>
         <li><a href="#mcp-control">MCP control</a></li>
         <li><a href="#export">Export and tests</a></li>
+        <li><a href="#new">Added in 2.7</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#limits">Limits</a></li>
       </ol>
@@ -107,14 +108,14 @@
         <ul>
           <li>A call shows as soon as it starts and turns Slow while it runs past your limit; its finished card replaces it.</li>
           <li>Live streams: server-sent events, NDJSON and token streams, read with fetch, XMLHttpRequest or EventSource, stay open as rows that fill as events arrive. RequestFox keeps the newest ones within the body limit, and flags error events, a missing end marker and long pauses. A page's gRPC-Web or Connect server stream is kept the same way.</li>
-          <li>The log can be a table: one line per call, sorted by a click on a heading, with a Group by host view and a session Overview (calls, errors, slow calls, status families, the slowest five, hosts). Only the rows on screen are drawn, so a log of thousands of calls stays quick.</li>
+          <li>The log can be a table: one line per call, sorted by a click on a heading, with a Group by host view and a session Overview (calls, errors, slow calls, status families, the slowest five, hosts).</li>
           <li>Table columns: <strong>Add column</strong> reads one value from each JSON response by a path (<code>data.items.length</code>, <code>$.user.id</code>) and offers the paths of a response as suggestions. <strong>Columns</strong> shows or hides the table's own columns, takes up to four response columns, and puts them in the order you want (drag a heading, or use the arrows in the dialog). The choice is saved for the site.</li>
           <li>The Overview has <strong>Copy as Markdown</strong> for a bug report (calls named by host and path only: no query string, headers or bodies) and a <strong>Calls over time</strong> bar chart, with the busiest stretch also written in words.</li>
           <li>With two or more browser windows open, Start can also record the same site in your other windows. <strong>Show page files</strong> (Settings, off by default) lists the page's own scripts, styles, images and fonts too, each with a badge, and never raises an alert for them.</li>
-          <li>Each call is tied to the click or form submit that caused it.</li>
+          <li>Each call is tied to the click or form submit behind it.</li>
           <li>Sessions go to History (up to 50, plus 20 you pin), to reopen, search and compare with another run. A private window's recording stays in memory only.</li>
           <li>In <span class="ui">Settings → What gets recorded</span>, <strong>Also record calls the site's own service worker makes</strong> (off by default) adds the calls a service worker makes for the page. Such a call keeps its status, headers and timing, never its response body, and its card says <strong>From service worker</strong>; <code>from:sw</code> finds them.</li>
-          <li>Search takes free text and tokens such as <code>status:500</code>, <code>host:api.example.com</code> and <code>path:/users/:id</code>; a leading <code>-</code> leaves matches out.</li>
+          <li>Search takes free text and tokens such as <code>status:500</code>, <code>host:api.example.com</code> and <code>path:/users/:id</code>; a leading <code>-</code> leaves matches out. <code>type:img</code>, <code>size:</code>, <code>mime:</code> and <code>scheme:</code> work too. Ctrl+K opens Go to: saved requests, settings, actions and more.</li>
         </ul>
       </section>
 
@@ -141,7 +142,7 @@
         <h2 id="inspect-title">Inspect without leaving the page</h2>
         <p>Each call opens to its headers, body and Details: the timing split (DNS, connect, TLS, waiting, download), the HTTP version, bytes on the wire, and the page functions that made the call.</p>
         <ul>
-          <li>JSON responses read as a tree you can filter; copy a value or its path, or save it as a variable.</li>
+          <li>JSON responses read as a tree you can filter by words or a <code>$</code> path such as <code>$.items[*].id</code>, with Copy result; copy a value or its path, or save it as a variable.</li>
           <li>A web address in a response is a link that opens a new GET request in Compose, and so is an address or a path from the site's root in the JSON tree (<strong>Open as request</strong>). On the same site the call's headers come along (not the ones redaction hid); to another site, none do.</li>
           <li><strong>Hex</strong> shows any response as bytes (offset, hex and ASCII; a longer response shows 32 KB and says so), with Copy hex and Copy as base64.</li>
           <li>A JSON response that is a list of objects offers <strong>Table</strong> beside Tree: the first six columns, a column picker, 100 rows at a time, sort by a heading, and Copy as CSV (a text a spreadsheet would run as a formula is written as text).</li>
@@ -165,29 +166,31 @@
         <h2 id="compose-title">Compose, replay and send</h2>
         <p>Replay any recorded call, or change it first with Edit and send again… in its ··· menu. Compose builds requests from scratch: Params, Headers, raw, form or multipart bodies, environments and <code>{{variables}}</code>, and saved collections. Secret variables are kept encrypted. Up to five requests stay open at once as chips above the URL, each with its own form and response, and they come back when the panel opens again (typed secrets are never written to disk).</p>
         <ul>
-          <li>Auth: Basic, Bearer, API key, Digest, OAuth 2.0 (browser sign-in with PKCE, device code, client credentials, refresh token, password), OpenID Connect discovery, OAuth 1.0a (HMAC, RSA and PLAINTEXT signatures), JWT Bearer signing (HS, RS and ES algorithms), AWS Signature v4 and an HMAC preset.</li>
+          <li>Auth: Basic, Bearer, API key, Digest, OAuth 2.0 (browser sign-in with PKCE, device code, client credentials, refresh token, password), OpenID Connect discovery, OAuth 1.0a (HMAC, RSA and PLAINTEXT signatures), JWT Bearer signing (HS, RS and ES algorithms), AWS Signature v4, an HMAC preset, Hawk, Akamai EdgeGrid and ASAP (Atlassian); OAuth 2 client login takes a Signed JWT (private_key_jwt).</li>
+          <li><a href="guide-sign-encode-values-in-requests.html">Value helpers</a> fill a value when you send, with no script: Base64, MD5, SHA-1, SHA-256, SHA-512, HMAC and more.</li>
           <li>Save a response as an example, and keep notes on requests, collections and folders. The QUERY method (a safe request with a body) is in every method list.</li>
           <li>A cookie jar, per site and off until you turn it on, keeps the cookies a site sets so a sign-in carries to your next sends. It never touches the browser's own cookies, and cookie values never go into an export or the log. Importing the browser's cookies for a site is the one step that asks for an optional permission.</li>
           <li>While recording, a send goes through the page with its cookies; with nothing recording it goes from the extension itself, without any page's cookies.</li>
           <li>A GraphQL <code>subscription</code> sent from Compose opens a WebSocket (graphql-transport-ws or the older graphql-ws) and lists the events live, each checked against the schema you loaded. Send reads Stop meanwhile. Headers and auth go with the handshake (the browser may ask you to allow RequestFox on that site) and in the connection's <code>connection_init</code> payload. Nothing is recorded or kept.</li>
           <li>A collection or folder can pin a <strong>Default environment</strong>: sending one of its saved requests, or opening it in Compose, switches to that environment. One you pick by hand is kept.</li>
-          <li>A WebSocket client connects to any <code>ws://</code> or <code>wss://</code> server, with a Socket.IO mode; recorded Socket.IO frames read as events and their arguments.</li>
+          <li>A WebSocket client connects to any <code>ws://</code> or <code>wss://</code> server, with a Socket.IO mode and an MQTT kind (QoS 0 and 1); recorded Socket.IO frames read as events and their arguments.</li>
           <li>An MCP server tester: connect to an MCP server over Streamable HTTP, list its tools, resources and prompts, and call one from a form built from its schema. It only sends the requests you pick and shows the responses.</li>
-          <li>Copy any request as code in 15 languages, cURL for bash and Windows cmd included.</li>
+          <li>Copy any request as code in 20 languages, cURL for bash and Windows cmd included.</li>
           <li>Environments can inherit from a parent, and a <code>.env</code> file imports as an environment (credential-like values go to the encrypted vault).</li>
           <li>A collection's menu has <strong>Reorder requests…</strong>: ↑ and ↓ on each row, or Alt+Up and Alt+Down. The order holds in suite runs, in exports and in a linked folder.</li>
         </ul>
-        <p>Import from Postman, Insomnia, Bruno, Hoppscotch, Thunder Client, OpenAPI 3, Swagger 2, HAR and cURL. Pick one file, several, or a whole folder, and one summary says what happened to each file. Import from URL takes up to 20 addresses, one per line, and the browser asks for access to those sites. <a href="guide-replay-edit-request.html">How to replay and edit a request</a>.</p>
+        <p>Import from Postman, Insomnia, Bruno, Hoppscotch, Thunder Client, OpenAPI 3, Swagger 2, HAR and cURL. Pick one file, several, or a whole folder, and one summary says what happened to each file. Import from URL takes up to 20 addresses, one per line, and the browser asks for access to those sites. Open file… in History also reads Charles .chlsj and Fiddler .saz files. <a href="guide-replay-edit-request.html">How to replay and edit a request</a>.</p>
       </section>
 
       <section class="block" id="mock" aria-labelledby="mock-title">
         <h2 id="mock-title">Mocks and faults</h2>
         <p>Make an endpoint fail, slow down, pause for editing, or return the response you choose, with no backend change. Press Mock on any recorded call: its dialog holds the real status and body, to change before you press Mock it. The card then says Mocked, with a menu to edit the response, keep it on without recording, or turn it off.</p>
         <ul>
+          <li>A rule can wait for a request header; Change the response edits part of the real one, with no script; Never responds holds a call back. With Show page files on, Mock on a script, stylesheet, image or font opens <a href="guide-override-page-script-stylesheet.html">Mock this file</a>. History's session menu has Mock these calls….</li>
           <li>Rule sets and mock sets stay on with nothing recording: switch one on and its header, URL or mock rules apply to the sites it names in every tab, until you switch it off. A chip under the top bar says what is on. Each is one JSON file to share.</li>
           <li>In Chrome and Edge, rewrite the request or the response with a script: sign a header, add a field to every body, or change what the page gets back. In Chrome, Edge and Firefox, WebSocket message rules drop or change a socket's text messages by text or a JSON field.</li>
           <li>In Chrome and Edge, Slow down the whole tab (Slow 3G, Fast 3G, 4G, offline or your own numbers) through the browser's debugger. It is optional, asks once, and the browser then shows its own "started debugging this browser" bar. Firefox has no such API, so it offers each rule's Slow and Throttle modes instead. DevTools throttles with nothing to allow.</li>
-          <li>A mock keeps up to 5 named responses. In Mocked → <strong>Edit response…</strong>, <strong>Save this response as…</strong> keeps the status and body under a name. Once one is saved, the <strong>Response</strong> list picks one and <strong>Save</strong> puts it in use; the card then says which one, for example "Mocked: Empty list". To take one off, pick it and press <strong>Remove this saved response</strong>; <strong>Undo</strong> puts it back. A mock made in 2.5.1 opens and works as before.</li>
+          <li>A mock keeps up to 5 named responses. In Mocked → <strong>Edit response…</strong>, <strong>Save this response as…</strong> keeps the status and body under a name. Once one is saved, the <strong>Response</strong> list picks one and <strong>Save</strong> puts it in use; the card then says which one, for example "Mocked: Empty list". To take one off, pick it and press <strong>Remove this saved response</strong>; <strong>Undo</strong> puts it back.</li>
         </ul>
         <figure class="fig">
           <div class="shot">
@@ -200,7 +203,7 @@
 
       <section class="block" id="checks" aria-labelledby="checks-title">
         <h2 id="checks-title">Checks, contracts and suites</h2>
-        <p>Add pass/fail checks to an endpoint on status, time, fields, headers or a JSON Schema, or a check that a response stays the same as last time. Advice on caching and compression points out a large text response sent uncompressed, or the same response downloaded again with nothing a cache could use. Link an OpenAPI spec and every call is checked against it, with coverage of the operations seen. Chain saved requests into suites, with pass or fail per step and data-driven runs. A suite's <strong>Run options</strong> set a wait between steps (0 to 60 s, for an API that rate-limits), how many runs (1 to 100) and whether to stop at the first failure. <strong>Export as CI config</strong> carries them to <code>requestfox-ci run</code>, where <code>--delay-ms</code>, <code>--iterations</code> and <code>--bail</code> override them.</p>
+        <p>Add pass/fail checks to an endpoint on status, time, fields, headers or a JSON Schema, or a check that a response stays the same as last time. Advice on caching and compression flags an uncompressed text response or a repeat download. Link an OpenAPI spec to check every call against it. Chain saved requests into suites, with pass or fail per step and data-driven runs. A suite's <strong>Run options</strong> set the wait, the runs and stopping at a failure; <strong>Export as CI config</strong> carries them to <code>requestfox-ci run</code>.</p>
         <figure class="fig">
           <div class="shot">
             <picture><source srcset="img/contract-details-dark.webp 1x, img/contract-details-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="img/contract-details-light.webp" srcset="img/contract-details-light.webp 1x, img/contract-details-light@2x.webp 2x" width="380" height="740" loading="lazy" alt="A call marked “Spec mismatch” because its price is a string where the spec expects a number, another “Not in spec”, and spec coverage 3 of 6" /></picture>
@@ -214,7 +217,7 @@
         <h2 id="mcp-control-title">MCP control: let a local agent drive RequestFox</h2>
         <p>An AI agent that you run on your own computer can use RequestFox through its own MCP server. RequestFox itself runs no AI model; it only answers the tool calls an agent sends it. It is off by default.</p>
         <ul>
-          <li>In Settings, Sign-in, cookies &amp; connections, MCP control, turn on <strong>Let a local MCP client control RequestFox</strong> and press <strong>Download the CLI</strong>: one file, Node 18 or newer, with the MCP server inside. Start it with <code>node requestfox-ci.mjs mcp --http 3333 --control</code>, give your agent the address and the token it prints, type the port and the one-time pairing code into RequestFox, and press Connect. The browser asks for access to <code>http://127.0.0.1</code> only.</li>
+          <li>In Settings, Sign-in, cookies &amp; connections, MCP control, turn on <strong>Let a local MCP client control RequestFox</strong> and press <strong>Download the CLI</strong>: one file, Node 18 or newer, with the MCP server inside. Start it with <code>node requestfox-ci.mjs mcp --http 3333 --control</code>, give your agent the address and token it prints, type the port and the pairing code into RequestFox, and press Connect. The browser asks for access to <code>http://127.0.0.1</code> only.</li>
           <li>21 more tools while connected: start and stop recording, list calls with the panel's search syntax, read one call, replay it, send a request from Compose, create, change and delete mock and fail rules, switch rule sets and mock sets on or off, run saved requests and suites, export a HAR, report or docs page, clear the log and delete a collection. The whole-tab throttle is Chrome and Edge only.</li>
           <li>Pairing code: 10 letters and digits, good once and for 10 minutes, one try a second, replaced after 5 wrong ones. The session key stays in memory, and a session ends after 8 hours, when you press Disconnect, or when you close the panel or quit the browser.</li>
           <li>Local only: the extension connects out to 127.0.0.1, and the server refuses web pages and DNS-rebinding hosts. A chip under the top bar says <strong>Controlled by a local MCP client</strong>. Every action is listed under <strong>MCP actions</strong>, and at most 120 tool calls run a minute.</li>
@@ -225,18 +228,24 @@
 
       <section class="block" id="export" aria-labelledby="export-title">
         <h2 id="export-title">Export evidence and tests</h2>
-        <p>Export a session as a self-contained HTML report, HAR, CSV, session JSON, a Postman collection or an OpenAPI 3.0 spec built from the calls. Export your saved collections for Bruno, Insomnia or Hoppscotch (passwords, tokens and keys become empty variables to fill in), or as one API docs page (Export docs) with no script and no outside link. Open a GitHub or Linear issue with the repro filled in. Turn a recording into tests:</p>
+        <p>Export a session as a self-contained HTML report, HAR, CSV, session JSON, a Postman collection or an OpenAPI 3.0 spec built from the calls. Export your saved collections for Bruno, Insomnia or Hoppscotch (secrets become empty variables), as OpenAPI 3.1 or 3.0 (YAML), or as one API docs page (Export docs) with no script and no outside link. Open a GitHub or Linear issue with the repro filled in. Turn a recording into tests:</p>
         <ul class="chips" aria-label="Tests you can generate"><li>Playwright</li><li>Cypress</li><li>k6</li><li>JMeter</li><li>Gatling</li><li>Locust</li></ul>
         <ul>
+          <li>With Offer a screen video when I start recording on (off by default), Report with screen video saves the video too.</li>
           <li>The HTML report is written in the panel's language, right to left in Arabic. What was recorded (URLs, headers, bodies, console messages) is never translated. The command-line tool's reports stay in English.</li>
           <li>Export → <strong>Workspace as files (.zip)…</strong> saves your saved requests, environments, suites, checks and rules as plain files, in Chrome, Edge and Firefox. <strong>Import workspace…</strong> reads that zip back, and <strong>Import a folder…</strong> reads one you unzipped. In Chrome and Edge, Compose → Export → Link a folder… keeps a folder you pick up to date with the same files.</li>
         </ul>
-        <p>Run the same checks in CI with the command-line tool you download from the panel; it can also make negative tests from an OpenAPI spec (<code>probe</code>) and serve a mock API from one (<code>mock</code>). The CLI can send over HTTP/2 (<code>--http2</code>, no quiet fall-back to HTTP/1.1), write the docs page (<code>docs</code>), say why a finding is flagged (<code>explain</code>) and fail only on new findings (<code>--baseline</code>). <a href="guide-api-checks-in-ci.html">How to run API checks in CI</a>.</p>
+        <p>Run the same checks in CI with the command-line tool you download from the panel; it can also make negative tests from an OpenAPI spec (<code>probe</code>) and serve a mock API from one (<code>mock</code>). The CLI can send over HTTP/2 (<code>--http2</code>), write the docs page (<code>docs</code>), say why a finding is flagged (<code>explain</code>) and fail only on new findings (<code>--baseline</code>). <a href="guide-api-checks-in-ci.html">How to run API checks in CI</a>.</p>
+      </section>
+
+      <section class="block" id="new" aria-labelledby="new-title">
+        <h2 id="new-title">Added in 2.7</h2>
+        <p><a href="new-in-2-7.html">Everything added in 2.7, with the panel's own words</a></p>
       </section>
 
       <section class="block" id="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title">Privacy</h2>
-        <p>No account, no server, no analytics. By default, Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs are hidden in the log, History, every export and bug reports. An export that still holds a secret asks first. The browser asks for access to a site only when you act on it: Start Recording, a send from Compose, a suite run, an import from a URL, turning on a rule set or mock set, turning on the cookie jar for a site, or connecting to an MCP server. In <span class="ui">Settings → Privacy &amp; evidence</span>, <strong>Erase everything RequestFox stored…</strong> removes recordings and History, saved requests and collections, environments and the vault, mocks and rules, and settings, after it asks; it offers <strong>Export settings first</strong>. Files you saved stay where they are, and the site access you gave stays until you remove it. <a href="privacy.html">Read the privacy policy</a>.</p>
+        <p>No account, no server, no analytics. By default, Authorization headers, cookies, passwords, card and OTP fields, Bearer tokens and JWTs are hidden in the log, History, every export and bug reports. An export that still holds a secret asks first. The browser asks for access to a site only when you act on it, such as Start Recording or a send from Compose. In <span class="ui">Settings → Privacy &amp; evidence</span>, <strong>Erase everything RequestFox stored…</strong> removes recordings and History, saved requests and collections, environments and the vault, mocks and rules, and settings, after it asks; it offers <strong>Export settings first</strong>. Files you saved stay where they are, and so does site access you gave. <a href="privacy.html">Read the privacy policy</a>.</p>
       </section>
 
       <section class="block" id="limits" aria-labelledby="limits-title">
@@ -244,8 +253,8 @@
         <ul>
           <li>It sees what a browser tab sends. Mobile and desktop apps need a proxy tool such as <a href="compare-proxy-tools.html">HTTP Toolkit, Proxyman or Charles</a>.</li>
           <li>No team workspace or cloud sync, by design. Share work as files: collections, sessions, HAR and reports.</li>
-          <li>Pre-request and post-response scripts, and rewriting a request or response with a script, run in Chrome and Edge only; Firefox does not let extensions run code typed at runtime. Chaining values between requests works in all three browsers.</li>
-          <li>No native gRPC or MQTT client: gRPC-Web and Connect work from a browser; client and bidirectional streams cannot be sent from one.</li>
+          <li>Pre-request and post-response scripts, and rewriting a request or response with a script, run in Chrome and Edge only; Firefox does not let extensions run code typed at runtime. Chaining values between requests works in all three browsers. In Firefox, value helpers do the common jobs without a script: type <code>{{$</code> in any field to sign, encode, ask for a value or reuse one from another request.</li>
+          <li>No native gRPC client: gRPC-Web and Connect work from a browser; client and bidirectional streams cannot be sent from one. The MQTT client reaches a broker through its WebSocket URL only, with QoS 0 and 1.</li>
           <li>RequestFox contains no AI model and no AI code. The MCP server tester and the LLM call view only test and inspect other services, and MCP control only answers an agent you run yourself. MCP servers that run as a local program (stdio) are out of a browser's reach.</li>
           <li>It is free. Its code is not open source: it is free to use, and copying it is not allowed (<a href="licence.html">the licence</a>). It ships readable inside the extension, so you can <a href="privacy.html#check">check it yourself</a>.</li>
         </ul>
@@ -275,10 +284,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=features" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=features" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=features" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -321,7 +333,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       
     </div>

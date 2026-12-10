@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What RequestFox 2.7 Added: Every Feature</title>
+<meta name="description" content="See what RequestFox 2.7 added: search filters, Ctrl+K, value helpers, Hawk and EdgeGrid auth, page-file mocks, MQTT and more. All free, no account." />
+<link rel="canonical" href="https://requestfox.accessisight.com/new-in-2-7.html" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="icon128.png" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="site.css" />
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RequestFox" />
+<meta property="og:title" content="What RequestFox 2.7 Added: Every Feature" />
+<meta property="og:description" content="See what RequestFox 2.7 added: search filters, Ctrl+K, value helpers, Hawk and EdgeGrid auth, page-file mocks, MQTT and more. All free, no account." />
+<meta property="og:url" content="https://requestfox.accessisight.com/new-in-2-7.html" />
+<meta property="og:image" content="https://requestfox.accessisight.com/img/og-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="What RequestFox 2.7 Added: Every Feature" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What RequestFox 2.7 Added: Every Feature" />
+<meta name="twitter:description" content="See what RequestFox 2.7 added: search filters, Ctrl+K, value helpers, Hawk and EdgeGrid auth, page-file mocks, MQTT and more. All free, no account." />
+<meta name="twitter:image" content="https://requestfox.accessisight.com/img/og-default.jpg" />
+<meta property="og:locale" content="en_US" />
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://requestfox.accessisight.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://requestfox.accessisight.com/features.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What 2.7 added",
+      "item": "https://requestfox.accessisight.com/new-in-2-7.html"
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="RequestFox home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2.6 2.6 L9.1 7.5 Q12 6.5 14.9 7.5 L21.4 2.6 L20.5 10.4 L22.8 13.8 L14.7 18.7 L12 21.6 L9.3 18.7 L1.2 13.8 L3.5 10.4 Z M4.7 5.6 L7.9 8.1 L5.3 9.9 Z M19.3 5.6 L16.1 8.1 L18.7 9.9 Z M7.1 12.3 L10.5 13.1 L9.7 14.3 Z M16.9 12.3 L13.5 13.1 L14.3 14.3 Z"/></svg><span translate="no">Request<span class="fox">Fox</span></span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="features.html">Features</a>
+      <a href="guides.html" data-nav="guide">Guides</a>
+      <a href="compare.html" data-nav="compare">Compare</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a class="header-alt" href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer" aria-label="Add RequestFox to Firefox">Firefox</a>
+    <a class="header-alt" href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer" aria-label="Add RequestFox to Edge">Edge</a>
+    <a class="btn btn-primary header-cta" href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer">Add to Chrome</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero" aria-labelledby="title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="features.html">Features</a></li><li><span aria-current="page">What 2.7 added</span></li></ol></nav>
+      <h1 id="title">What RequestFox 2.7 added</h1>
+      <p class="answer">Version 2.7 is the complete one: every feature below is for everyone, with no account and nothing sent to us. Each is named as the panel names it, so you can find it. <a href="features.html">Everything RequestFox does</a></p>
+      <p class="note">If your browser's store still shows version 2.6, your browser updates the extension by itself, usually within a few days of a release.</p>
+      <p class="byline">For RequestFox 2.7.0, checked <time datetime="2026-12-09">9 December 2026</time>.</p>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#find">Find calls and things</a></li>
+        <li><a href="#read">Read a response</a></li>
+        <li><a href="#sign">Sign, hash and encode</a></li>
+        <li><a href="#mock">Mock and rules</a></li>
+        <li><a href="#files">Open more files, export more</a></li>
+        <li><a href="#protocols">More protocols and the command line</a></li>
+      </ol>
+    </nav>
+    <div class="content">
+      <section class="block" id="find" aria-labelledby="find-title">
+        <h2 id="find-title">Find calls and things</h2>
+        <p>The search box takes four more filters: <code>type:img</code> (also fetch, xhr, ws, sse, doc, script, style, font, media and other; js, css and image are read as script, style and img), <code>size:&gt;100kb</code> (b, kb or mb), <code>mime:json</code> (the response's Content-Type has json) and <code>scheme:http</code> (also https, ws and wss). Put <code>-</code> in front of a filter to leave those calls out. Search tips keeps your last searches under <strong>Used lately</strong>.</p>
+        <p>Press <kbd>Ctrl</kbd>&nbsp;<kbd>K</kbd> (<kbd>Cmd</kbd>&nbsp;<kbd>K</kbd> on a Mac) to open Go to: one list of saved requests, environments, past sessions, screens, Help items, actions, the Import, Open file… and Export settings buttons, and settings (a section, or one setting by its own name). Help → <strong>Go to…</strong> opens it too, and <strong>Mock a page file</strong> is one of its actions. <a href="guide-find-anything-ctrl-k.html">How Go to works</a></p>
+        <figure class="fig">
+          <div class="shot">
+            <picture><source srcset="img/palette-typed-dark.webp 1x, img/palette-typed-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="img/palette-typed-light.webp" srcset="img/palette-typed-light.webp 1x, img/palette-typed-light@2x.webp 2x" width="380" height="560" loading="lazy" alt="Go to, opened with Ctrl+K and a few letters typed: the saved requests that match, the first one selected" /></picture>
+          </div>
+          <figcaption>Press Ctrl+K, type a few letters, press Enter.</figcaption>
+        </figure>
+      </section>
+
+      <section class="block" id="read" aria-labelledby="read-title">
+        <h2 id="read-title">Read a response</h2>
+        <p>The JSON tree's filter box takes words, or a path that starts with <code>$</code>, such as <code>$.items[*].id</code>. It shows how many values match, and <strong>Copy result</strong> copies them as a JSON list. A path with a mistake says at which character.</p>
+        <p>Compare reads JSON as JSON: key order and spacing are ignored, and runs of same lines fold to one line (&ldquo;Same lines: 28&rdquo;). An example's <strong>Show the difference</strong> opens Compare against the latest response, and <strong>Only calls to this endpoint</strong> narrows the search to one path.</p>
+        <p>In the log table's Columns dialog, <strong>From a header</strong> shows a header's value as a column. The response headers are read first, then the request headers.</p>
+      </section>
+
+      <section class="block" id="sign" aria-labelledby="sign-title">
+        <h2 id="sign-title">Sign, hash and encode</h2>
+        <p>Value helpers fill a value when you send, in any field, with no script: <code>{{$base64("text")}}</code>, URL encoding, MD5, SHA-1, SHA-256, SHA-512, HMAC-SHA1, HMAC-SHA256, HMAC-SHA512, shifted times, <code>{{$prompt("Label")}}</code> and <code>{{$response("Collection / Request", "token", 300)}}</code>. Type <code>{{$</code> to pick one. In Firefox, where scripts do not run, they do the common jobs. <a href="guide-sign-encode-values-in-requests.html">All fifteen, with examples</a></p>
+        <figure class="fig">
+          <div class="shot">
+            <picture><source srcset="img/value-helper-list-dark.webp 1x, img/value-helper-list-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="img/value-helper-list-light.webp" srcset="img/value-helper-list-light.webp 1x, img/value-helper-list-light@2x.webp 2x" width="380" height="620" loading="lazy" alt="The list of value helpers that opens when you type {{$ in a field, such as base64, URL encoding, hashes, HMAC and shifted times" /></picture>
+          </div>
+          <figcaption>Type {{$ in a field and pick a helper.</figcaption>
+        </figure>
+        <p>The Auth list adds <strong>Hawk</strong>, <strong>Akamai EdgeGrid</strong> and <strong>ASAP (Atlassian)</strong>: every send is signed. Hawk can sign the body too (<strong>Sign the body too (payload hash)</strong>). OAuth 2 client login adds <strong>Signed JWT with a private key (private_key_jwt)</strong>, with an RS256 or ES256 key and an optional Key ID (<code>kid</code>, or the thumbprint Microsoft Entra ID asks for).</p>
+        <p>In a GraphQL query box, <kbd>Shift</kbd>&nbsp;<kbd>Alt</kbd>&nbsp;<kbd>F</kbd> formats the query (Go to has <strong>Format GraphQL query</strong> too). If the query has a mistake, it says &ldquo;Not formatted: fix this problem first.&rdquo;</p>
+      </section>
+
+      <section class="block" id="mock" aria-labelledby="mock-title">
+        <h2 id="mock-title">Mock and rules</h2>
+        <p>A mock or fail rule can wait for a request header (<strong>Only when the request has this header</strong>). A new mode, <strong>Never responds</strong>, holds the call back and never answers it, as if the server never replied; its card says &ldquo;Waiting (Never responds)&rdquo; until it ends; it ends with a network error when you press Stop, turn the rule off or the page cancels it. A mock can answer with a file that is not text.</p>
+        <p>History's session menu has <strong>Mock these calls…</strong>: it makes one mock set, switched off, from a past session or an opened HAR file. Header and URL rules and rule sets choose what they reach, in a closed <strong>More options</strong>, from API calls only up to everything (<strong>Applies to</strong>).</p>
+        <p>Show page files, then press <strong>Mock</strong> on the card of a script, stylesheet, image or font: <strong>Mock this file</strong> answers with your own version of it, and <strong>Mock it</strong> puts it in use. Under <strong>More options</strong>, the URL the mock responds to takes <code>*</code> for a part that changes, as in <code>main.*.js</code>. <a href="guide-override-page-script-stylesheet.html">The steps for each browser</a></p>
+        <figure class="fig">
+          <div class="shot">
+            <picture><source srcset="img/page-file-mock-dialog-dark.webp 1x, img/page-file-mock-dialog-dark@2x.webp 2x" media="(prefers-color-scheme: dark)" /><img src="img/page-file-mock-dialog-light.webp" srcset="img/page-file-mock-dialog-light.webp 1x, img/page-file-mock-dialog-light@2x.webp 2x" width="380" height="570" loading="lazy" alt="The Mock dialog on a page file: Your version of this file with the file's own text to change, and the Mock it button" /></picture>
+          </div>
+          <figcaption>Change the file's text, press Mock it, reload the page.</figcaption>
+        </figure>
+      </section>
+
+      <section class="block" id="files" aria-labelledby="files-title">
+        <h2 id="files-title">Open more files, export more</h2>
+        <p><strong>Open file…</strong> also reads Charles <code>.chlsj</code> sessions and Fiddler <code>.saz</code> files. A collection's Export list adds <strong>OpenAPI 3.1</strong> and <strong>OpenAPI 3.0</strong>, each as a YAML file. Copy as code covers 20 languages, including wget, axios, Python (httpx), Dart and C (libcurl).</p>
+        <p>An export waits up to two seconds for a response that is still due, under Preparing the file…, so a replayed call's late response is in the file.</p>
+        <p>With <strong>Offer a screen video when I start recording</strong> on (Settings, off by default), Start offers to record the screen too, and <strong>Report with screen video</strong> saves the HTML report with the video: one file when the video is up to 15 MB, otherwise the report and, beside it, the video as a .webm file (keep the two files together). The video shows the screen as it was, nothing in it is hidden, it has no sound, it stays in memory until you close the panel or press Start, and it is never uploaded. It stops at 10 minutes; the calls are still recorded.</p>
+      </section>
+
+      <section class="block" id="protocols" aria-labelledby="protocols-title">
+        <h2 id="protocols-title">More protocols and the command line</h2>
+        <p>The <strong>Open a connection</strong> client has an <strong>MQTT</strong> kind: MQTT 3.1.1 and 5 over a WebSocket URL (<code>ws://</code> or <code>wss://</code>), with topics to listen to, publish with Retain, and QoS 0 and 1. QoS 2 is not supported, and an <code>mqtt://</code> address cannot be used from a browser. <strong>Stop listening</strong> on a &ldquo;Listening to&rdquo; line leaves a topic.</p>
+        <p>Under a linked spec, <strong>Spec problems: N</strong> counts what is wrong in the spec file itself. In the command line, <code>lint</code> lists the same problems and <code>mock --mock-set</code> serves a mock-set file. <a href="cli.html">Every command</a></p>
+      </section>
+    </div>
+  </div>
+  <section class="final" aria-labelledby="final-title">
+    <h2 id="final-title">Use it, free.</h2>
+    <p>Free to use, in Chrome, Edge and Firefox.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer">Add to Chrome, free</a>
+      <a class="btn btn-ghost btn-lg" href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer">Add to Firefox</a>
+      <a class="btn btn-ghost btn-lg" href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer">Add to Edge</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2.6 2.6 L9.1 7.5 Q12 6.5 14.9 7.5 L21.4 2.6 L20.5 10.4 L22.8 13.8 L14.7 18.7 L12 21.6 L9.3 18.7 L1.2 13.8 L3.5 10.4 Z M4.7 5.6 L7.9 8.1 L5.3 9.9 Z M19.3 5.6 L16.1 8.1 L18.7 9.9 Z M7.1 12.3 L10.5 13.1 L9.7 14.3 Z M16.9 12.3 L13.5 13.1 L14.3 14.3 Z"/></svg><span translate="no">RequestFox</span></a>
+        <p>A free API tester and network monitor for Chrome, Edge and Firefox. No account, no server, nothing sent to us.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer">Chrome Web Store</a></li>
+            <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer">Firefox Add-ons</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=new-in-2-7" rel="noopener noreferrer">Edge Add-ons</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="guide-record-api-calls.html">Record API calls</a></li>
+            <li><a href="guide-mock-api-response.html">Mock an API response</a></li>
+            <li><a href="guide-replay-edit-request.html">Replay and edit a request</a></li>
+            <li><a href="guide-change-request-headers.html">Change a request header</a></li>
+            <li><a href="guide-api-checks-in-ci.html">API checks in CI</a></li>
+            <li><a href="guide-test-mcp-server.html">Test an MCP server</a></li>
+            <li><a href="cli.html">Command line</a></li>
+            <li><a href="guides.html">All guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="compare-postman.html">vs Postman</a></li>
+            <li><a href="compare-devtools.html">vs DevTools Network</a></li>
+            <li><a href="compare-bruno.html">vs Bruno</a></li>
+            <li><a href="compare-hoppscotch.html">vs Hoppscotch</a></li>
+            <li><a href="compare-requestly.html">vs Requestly</a></li>
+            <li><a href="postman-alternative-no-login.html">Postman alternatives</a></li>
+            <li><a href="compare.html">All comparisons</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>For</h2>
+          <ul>
+            <li><a href="use-qa-testers.html">QA testers</a></li>
+            <li><a href="use-frontend-developers.html">Frontend developers</a></li>
+            <li><a href="use-api-developers.html">API developers</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
+    <div class="foot-base">
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
+      <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
+      
+    </div>
+  </div>
+</footer>
+</body>
+</html>

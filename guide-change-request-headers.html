@@ -112,7 +112,7 @@
     "url": "https://requestfox.accessisight.com/"
   },
   "datePublished": "2026-11-15",
-  "dateModified": "2026-12-06"
+  "dateModified": "2026-12-09"
 }</script>
 </head>
 <body>
@@ -138,7 +138,7 @@
       <h1 id="title">How to change or add a request header on a site</h1>
       <p class="answer">RequestFox, a browser extension for Chrome, Edge and Firefox, has a header editor: open Header &amp; URL rules, choose Set a request header, type the part of the address it is for, the header and its value, and press Add rule. The rule changes the API calls of the tabs RequestFox records, while it records.</p>
       <p class="answer-more">To keep a header on with nothing recording, put the rule in a rule set for the sites you name and switch the set on. The same place removes a header, sets or removes a response header, and rewrites part of a URL.</p>
-      <p class="byline">By <a href="about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a>. For RequestFox 2.6.0, checked <time datetime="2026-11-15">15 November 2026</time>.</p>
+      <p class="byline">By <a href="about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a>. For RequestFox 2.7.0, checked <time datetime="2026-11-15">15 November 2026</time>.</p>
     </div>
   </section>
 
@@ -183,7 +183,7 @@
         <h2 id="fails-title">What if the header does not show up?</h2>
         <ul>
           <li><strong>Nothing is recording.</strong> The Header &amp; URL rules list works while RequestFox records. To keep a header on without that, use a rule set.</li>
-          <li><strong>The call is a page load, an image, a script or a stylesheet.</strong> The Header &amp; URL rules list changes API calls (fetch and XHR) in the tabs you record. A rule set changes page loads too. Neither changes images, scripts or styles.</li>
+          <li><strong>The call is a page load, an image, a script or a stylesheet.</strong> The Header &amp; URL rules list changes API calls (fetch and XHR) in the tabs you record. A rule set changes page loads too. To reach images, scripts and styles, open <span class="ui">More options</span> on the rule or the rule set and pick <span class="ui">API calls and page files</span> under <span class="ui">Applies to</span>; <span class="ui">Everything, also page loads and WebSockets</span> goes further.</li>
           <li><strong>The address does not match.</strong> A rule with no site in it applies on the sites you record. Start it with <code>*</code>, or begin it with the site's name.</li>
           <li><strong>The browser refused the rule.</strong> RequestFox says so under the list and names the reason; the other rules stay on.</li>
           <li><strong>A set says <span class="ui">Needs site access</span>.</strong> Switch it on again and allow RequestFox on that site when the browser asks.</li>
@@ -200,7 +200,7 @@
         <ol class="sources">
           <li>Chrome for Developers, "Override web content and HTTP response headers locally". Checked <time datetime="2026-11-15">15 November 2026</time>. <a href="https://developer.chrome.com/docs/devtools/overrides" rel="noopener noreferrer">developer.chrome.com</a></li>
         </ol>
-        <p class="note">Something here out of date? Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we will fix it.</p>
+        <p class="note">Something here out of date? Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we'll note it.</p>
       </section>
 
       <section class="block" id="next" aria-labelledby="next-title">
@@ -227,10 +227,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-change-request-headers" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-change-request-headers" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-change-request-headers" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -273,7 +276,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       
     </div>

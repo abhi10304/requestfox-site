@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Test a WebSocket or Socket.IO Server in Your Browser, Free</title>
-<meta name="description" content="Connect to a WebSocket or Socket.IO server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets. See how." />
+<title>Test a WebSocket, Socket.IO or MQTT Server in Your Browser</title>
+<meta name="description" content="Connect to a WebSocket, Socket.IO or MQTT server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets." />
 <link rel="canonical" href="https://requestfox.accessisight.com/guide-test-websocket.html" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -19,16 +19,16 @@
 <meta name="robots" content="max-image-preview:large" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RequestFox" />
-<meta property="og:title" content="Test a WebSocket or Socket.IO Server in Your Browser, Free" />
-<meta property="og:description" content="Connect to a WebSocket or Socket.IO server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets. See how." />
+<meta property="og:title" content="Test a WebSocket, Socket.IO or MQTT Server in Your Browser" />
+<meta property="og:description" content="Connect to a WebSocket, Socket.IO or MQTT server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets." />
 <meta property="og:url" content="https://requestfox.accessisight.com/guide-test-websocket.html" />
 <meta property="og:image" content="https://requestfox.accessisight.com/img/og-guide-test-websocket.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Test a WebSocket or Socket.IO Server in Your Browser, Free" />
+<meta property="og:image:alt" content="Test a WebSocket, Socket.IO or MQTT Server in Your Browser" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Test a WebSocket or Socket.IO Server in Your Browser, Free" />
-<meta name="twitter:description" content="Connect to a WebSocket or Socket.IO server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets. See how." />
+<meta name="twitter:title" content="Test a WebSocket, Socket.IO or MQTT Server in Your Browser" />
+<meta name="twitter:description" content="Connect to a WebSocket, Socket.IO or MQTT server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets." />
 <meta name="twitter:image" content="https://requestfox.accessisight.com/img/og-guide-test-websocket.jpg" />
 <meta property="og:locale" content="en_US" />
 <script type="application/ld+json">{
@@ -58,7 +58,7 @@
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "How to test a WebSocket or Socket.IO server in the browser",
+  "name": "How to test a WebSocket, Socket.IO or MQTT server in the browser",
   "step": [
     {
       "@type": "HowToStep",
@@ -95,8 +95,8 @@
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Test a WebSocket or Socket.IO Server in Your Browser, Free",
-  "description": "Connect to a WebSocket or Socket.IO server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets. See how.",
+  "headline": "Test a WebSocket, Socket.IO or MQTT Server in Your Browser",
+  "description": "Connect to a WebSocket, Socket.IO or MQTT server in Chrome, Edge or Firefox, send text, bytes or events, see why it closed, and record a page's sockets.",
   "image": "https://requestfox.accessisight.com/img/og-guide-test-websocket.jpg",
   "inLanguage": "en",
   "mainEntityOfPage": "https://requestfox.accessisight.com/guide-test-websocket.html",
@@ -112,7 +112,7 @@
     "url": "https://requestfox.accessisight.com/"
   },
   "datePublished": "2026-11-17",
-  "dateModified": "2026-12-06"
+  "dateModified": "2026-12-09"
 }</script>
 </head>
 <body>
@@ -135,10 +135,10 @@
   <section class="page-hero" aria-labelledby="title">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">Test a WebSocket server</span></li></ol></nav>
-      <h1 id="title">How to test a WebSocket or Socket.IO server in the browser</h1>
+      <h1 id="title">How to test a WebSocket, Socket.IO or MQTT server in the browser</h1>
       <p class="answer">Open WebSocket / SSE activity in RequestFox, a browser extension for Chrome, Edge and Firefox, type the server's ws:// or wss:// URL under Open a connection and press Connect. Type a message and press Send. Whatever the server sends back shows below, each line marked Received or Sent.</p>
       <p class="answer-more">For a Socket.IO server, pick Socket.IO beside the URL: RequestFox joins the namespace, answers the pings for you, and sends events with Emit. If the connection closes, it tells you the close code and what it means.</p>
-      <p class="byline">By <a href="about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a>. For RequestFox 2.6.0, checked <time datetime="2026-11-17">17 November 2026</time>.</p>
+      <p class="byline">By <a href="about.html#who-title" rel="author">Abhishek Johri, AccessiSight</a>. For RequestFox 2.7.0, checked <time datetime="2026-11-17">17 November 2026</time>.</p>
     </div>
   </section>
 
@@ -148,6 +148,7 @@
       <ol>
         <li><a href="#steps">Steps</a></li>
         <li><a href="#socketio">Socket.IO</a></li>
+        <li><a href="#mqtt">MQTT</a></li>
         <li><a href="#page">The page's own sockets</a></li>
         <li><a href="#fails">If it does not connect</a></li>
         <li><a href="#sources">Sources</a></li>
@@ -173,6 +174,12 @@
         <p>After <span class="ui">Connect</span>, type an <span class="ui">Event name</span> and its <span class="ui">Arguments (JSON)</span>, tick <span class="ui">Wait for ack</span> if the server answers the event, and press <span class="ui">Emit</span>. RequestFox answers the server's pings itself and keeps them out of the way until you press Show pings. It talks Socket.IO over WebSocket only: long-polling isn't supported.</p>
       </section>
 
+      <section class="block" id="mqtt" aria-labelledby="mqtt-title">
+        <h2 id="mqtt-title">How do I test an MQTT broker?</h2>
+        <p>Pick MQTT in the list beside the URL. Type the broker's WebSocket address, such as <code>wss://broker.example.com:8084/mqtt</code>: brokers listen for WebSocket on their own port, often 9001, 8083 or 8084, usually at a path like /mqtt, and an <code>mqtt://</code> URL can't be used from a browser. Choose the <span class="ui">MQTT version</span>, fill <span class="ui">User name (optional)</span>, <span class="ui">Password (optional)</span> and <span class="ui">Client ID (optional)</span> if the broker asks, and press <span class="ui">Connect</span>.</p>
+        <p>Type the <span class="ui">Topics to listen to (comma-separated)</span> and press <span class="ui">Subscribe</span>: <code>+</code> stands for one level, <code>#</code> for the rest. To send, type the <span class="ui">Topic to publish to</span> and the message, pick the <span class="ui">QoS</span>, 0 or 1, tick <span class="ui">Retain</span> to have the broker keep the message, and press <span class="ui">Publish</span>. <span class="ui">Stop listening</span> on a “Listening to” line leaves that topic. QoS 2 isn't supported.</p>
+      </section>
+
       <section class="block" id="page" aria-labelledby="page-title">
         <h2 id="page-title">The page's own sockets</h2>
         <p>Press <span class="ui">Start Recording</span> and use the page: every WebSocket and server-sent events connection it opens shows under <span class="ui">Recorded activity</span>, with each message. A connection the page opened before you pressed Start isn't seen, so reload the page. Socket.IO frames read as events with their arguments, and <span class="ui">Raw frames</span> shows them as sent. While recording, <span class="ui">Inject a message</span> pushes a message into the page's open connection, as if the server had sent it.</p>
@@ -181,7 +188,7 @@
       <section class="block" id="fails" aria-labelledby="fails-title">
         <h2 id="fails-title">What if it does not connect?</h2>
         <ul>
-          <li><strong>"Couldn't connect"</strong>: check the URL and that the server is running. A WebSocket address starts with <code>ws://</code> or <code>wss://</code>.</li>
+          <li><strong>"Couldn't connect"</strong>: check the URL and that the server is running. A WebSocket URL starts with <code>ws://</code> or <code>wss://</code>.</li>
           <li><strong>"The server answered HTTP 401"</strong> (or 403, 404) to the handshake: the URL is wrong, or the server wants a token or a sign-in. Add the header it expects, or for Socket.IO the auth payload.</li>
           <li><strong>It closes with a code.</strong> RequestFox says what the code means: 1006 is a drop with no close message (network, proxy or server crash), 1008 is refused by the server's rules (often sign-in), 1011 is a server error.</li>
           <li><strong>Socket.IO never joins.</strong> Check that the server runs Socket.IO and that <span class="ui">Server version</span> matches it.</li>
@@ -195,7 +202,7 @@
         <ol class="sources">
           <li>MDN Web Docs, "WebSocket: WebSocket() constructor". Checked <time datetime="2026-11-17">17 November 2026</time>. <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/WebSocket" rel="noopener noreferrer">developer.mozilla.org</a></li>
         </ol>
-        <p class="note">Something here out of date? Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we'll fix it.</p>
+        <p class="note">Something here out of date? Tell us at the address in the <a href="privacy.html#contact">privacy policy</a> and we'll note it.</p>
       </section>
 
       <section class="block" id="next" aria-labelledby="next-title">
@@ -222,10 +229,13 @@
           <h2>Product</h2>
           <ul>
             <li><a href="features.html">Features</a></li>
+            <li><a href="new-in-2-7.html">What 2.7 added</a></li>
             <li><a href="changelog.html">Changelog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licence.html">Licence</a></li>
             <li><a href="https://chromewebstore.google.com/detail/requestfox-network-qa-mon/lbhhldlnlgceobhpmpkljbefpiilhgmb?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-test-websocket" rel="noopener noreferrer">Chrome Web Store</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/requestfox-network-qa-monitor/?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-test-websocket" rel="noopener noreferrer">Firefox Add-ons</a></li>
             <li><a href="https://microsoftedge.microsoft.com/addons/detail/jefmdpiknnjopjcfaeanehdgdgeijilh?utm_source=requestfox.accessisight.com&amp;utm_medium=website&amp;utm_campaign=guide-test-websocket" rel="noopener noreferrer">Edge Add-ons</a></li>
@@ -268,7 +278,7 @@
     </div>
     <p class="foot-name" aria-hidden="true" translate="no">RequestFox</p>
     <div class="foot-base">
-      <p>RequestFox 2.6.0 · site updated <time datetime="2026-12-07">7 December 2026</time> · 14 interface languages</p>
+      <p>RequestFox 2.7.0 · site updated <time datetime="2026-12-09">9 December 2026</time> · 14 interface languages</p>
       <p>Made by AccessiSight. No cookies, no analytics on this site. Set in the Inter typeface (<a href="fonts/OFL.txt">SIL Open Font License</a>).</p>
       
     </div>
